@@ -1,545 +1,2527 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Permainan Kata — Edisi Selamat</title>
-<style>
-:root {
---bg: #0f172a;
---card: #1e293b;
---accent: #38bdf8;
---accent-hover: #0ea5e9;
---text: #f8fafc;
---muted: #94a3b8;
---danger: #ef4444;
---success: #22c55e;
---border: #334155;
-}
-​* {
-box-sizing: border-box;
-user-select: none;
--webkit-user-select: none;
-}
-​body {
-margin: 0;
-min-height: 100vh;
-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-background: radial-gradient(circle at top, #1e293b, var(--bg));
-color: var(--text);
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 20px;
-}
-​.game-container {
-width: 100%;
-max-width: 520px;
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 28px;
-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-​h1 {
-margin: 0 0 8px;
-font-size: 1.6rem;
-text-align: center;
-}
-​.subtitle {
-margin: 0 0 22px;
-text-align: center;
-color: var(--muted);
-font-size: 0.95rem;
-}
-​.stats {
-display: flex;
-justify-content: space-between;
-background: rgba(15, 23, 42, 0.65);
-border: 1px solid var(--border);
-border-radius: 10px;
-padding: 12px 16px;
-margin-bottom: 20px;
-font-size: 0.95rem;
-}
-​.clue-box {
-background: rgba(56, 189, 248, 0.08);
-border: 1px solid rgba(56, 189, 248, 0.3);
-border-radius: 12px;
-padding: 16px;
-margin-bottom: 18px;
-}
-​.clue-label {
-font-size: 0.8rem;
-text-transform: uppercase;
-letter-spacing: 0.06em;
-color: var(--accent);
-margin-bottom: 6px;
-}
-​.clue-text {
-font-size: 1.1rem;
-font-weight: 600;
-}
-​.word-display {
-text-align: center;
-font-size: 1.8rem;
-letter-spacing: 0.35em;
-font-weight: 700;
-margin: 22px 0;
-min-height: 42px;
-}
-​.controls {
-display: flex;
-gap: 10px;
-margin-bottom: 14px;
-}
-​input[type="text"],
-input[type="password"] {
-flex: 1;
-padding: 12px 14px;
-border-radius: 10px;
-border: 1px solid var(--border);
-background: #0f172a;
-color: var(--text);
-font-size: 1rem;
-outline: none;
-}
-​input:focus {
-border-color: var(--accent);
-}
-​button {
-padding: 12px 18px;
-border-radius: 10px;
-border: none;
-background: var(--accent);
-color: #0f172a;
-font-weight: 700;
-font-size: 0.95rem;
-cursor: pointer;
-transition: background 0.15s ease, transform 0.1s ease;
-}
-​button:hover {
-background: var(--accent-hover);
-}
-​button:active {
-transform: scale(0.98);
-}
-​button.secondary {
-background: #334155;
-color: var(--text);
-}
-​button.secondary:hover {
-background: #475569;
-}
-​.message {
-min-height: 24px;
-text-align: center;
-font-size: 0.95rem;
-margin-top: 10px;
-}
-​.message.ok {
-color: var(--success);
-}
-​.message.err {
-color: var(--danger);
-}
-​.footer-actions {
-display: flex;
-justify-content: space-between;
-margin-top: 20px;
-padding-top: 16px;
-border-top: 1px solid var(--border);
-}
-​/* Modal / Tetingkap Password */
-.modal-backdrop {
-position: fixed;
-inset: 0;
-background: rgba(2, 6, 23, 0.85);
-display: none;
-align-items: center;
-justify-content: center;
-padding: 20px;
-z-index: 9999;
-}
-​.modal-backdrop.active {
-display: flex;
-}
-​.modal-box {
-width: 100%;
-max-width: 430px;
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 14px;
-padding: 24px;
-box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-}
-​.modal-box h2 {
-margin: 0 0 8px;
-font-size: 1.25rem;
-}
-​.modal-box p {
-margin: 0 0 16px;
-color: var(--muted);
-font-size: 0.9rem;
-line-height: 1.5;
-}
-​.modal-actions {
-display: flex;
-gap: 10px;
-margin-top: 14px;
-}
-​pre#sourceViewer {
-display: none;
-margin-top: 14px;
-max-height: 240px;
-overflow: auto;
-background: #020617;
-border: 1px solid var(--border);
-border-radius: 8px;
-padding: 12px;
-font-size: 0.75rem;
-color: #e2e8f0;
-white-space: pre-wrap;
-word-break: break-word;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light dark">
+    <title>WORD HUNT – Cari Perkataan Bahasa Melayu (300 Level)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg-grad-start: #2e1065;
+            --bg-grad-mid: #701a75;
+            --bg-grad-end: #1e3a8a;
+            /* Pembolehubah Tema Kotak Clue & Papan Crossword */
+            --board-bg: linear-gradient(145deg, #fffbeb 0%, #fef3c7 52%, #fde68a 100%);
+            --board-pattern: radial-gradient(rgba(217, 119, 6, 0.14) 2px, transparent 2px);
+            --board-border: #fcd34d;
+            --clue-bg: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+            --clue-border: #fde68a;
+            --pill-bg: #ffffff;
+            --pill-border: #f59e0b;
+            --pill-text: #78350f;
+            --cell-text: #1e1b4b;
+        }
+        /* Kunci warna asal pada semua kotak avatar & SVG avatar walaupun dalam Dark Mode */
+        .avatar-safe-box,
+        .avatar-safe-box *,
+        .avatar-art,
+        .avatar-art * {
+            color-scheme: only light !important;
+            forced-color-adjust: none !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(145deg, var(--bg-grad-start), var(--bg-grad-mid), var(--bg-grad-end));
+            color: #ffffff;
+            touch-action: manipulation;
+        }
+        .font-display {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+        .hero-game-title {
+            color: #fef08a;
+            text-shadow: 0 3px 0 #b45309, 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+        /* Latar Belakang Dinamik & Corak Geometri */
+        .dynamic-pattern-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .pattern-home {
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(244, 114, 182, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.32) 0%, transparent 48%),
+                radial-gradient(circle at 50% 85%, rgba(250, 204, 21, 0.25) 0%, transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.14) 2px, transparent 2px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+        }
+        .pattern-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.18) 2.2px, transparent 2.2px);
+            background-size: 24px 24px;
+        }
+        .pattern-stripes {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.07),
+                rgba(255, 255, 255, 0.07) 14px,
+                transparent 14px,
+                transparent 28px
+            );
+        }
+        .pattern-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .pattern-waves {
+            background-image:
+                radial-gradient(circle at 100% 50%, transparent 20%, rgba(255,255,255,0.08) 21%, rgba(255,255,255,0.08) 34%, transparent 35%, transparent),
+                radial-gradient(circle at 0% 50%, transparent 20%, rgba(255,255,255,0.08) 21%, rgba(255,255,255,0.08) 34%, transparent 35%, transparent);
+            background-size: 40px 60px;
+        }
+        .pattern-diamonds {
+            background-image:
+                linear-gradient(135deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+                linear-gradient(225deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+                linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+                linear-gradient(315deg, rgba(255,255,255,0.08) 25%, transparent 25%);
+            background-position: 14px 0, 14px 0, 0 0, 0 0;
+            background-size: 28px 28px;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(8deg); }
+        }
+        .floating-shape {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+        .btn-game {
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.26), 0 10px 18px rgba(0, 0, 0, 0.2);
+        }
+        .btn-game:active {
+            transform: translateY(3px) scale(0.97);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.26);
+        }
+        /* 1. KOTAK CLUE DENGAN LATAR BELAKANG GRADIEN & CORAK HALUS */
+        .word-bank-card {
+            background: var(--clue-bg);
+            color: var(--cell-text);
+            border-radius: 18px;
+            border: 2.5px solid var(--clue-border);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+        .word-bank-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: var(--board-pattern);
+            background-size: 18px 18px;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .word-bank-banner {
+            background: linear-gradient(90deg, #ec4899, #f97316, #eab308);
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+            position: relative;
+            z-index: 1;
+        }
+        .clue-pill {
+            background-color: var(--pill-bg);
+            border: 1.5px solid var(--pill-border);
+            color: var(--pill-text);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+        }
+        /* 1. PAPAN CROSSWORD PUZZLE DENGAN LATAR BELAKANG CANTIK & BERCORAK */
+        .grid-board-wrapper {
+            background: var(--board-bg);
+            border-radius: 24px;
+            border: 3.5px solid var(--board-border);
+            box-shadow:
+                0 16px 38px rgba(0, 0, 0, 0.38),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.35),
+                inset 0 6px 18px rgba(255, 255, 255, 0.2);
+            position: relative;
+            touch-action: none;
+            overflow: hidden;
+        }
+        .grid-board-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: var(--board-pattern);
+            background-size: 22px 22px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .letter-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--cell-text);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.12s ease, color 0.15s ease;
+        }
+        .letter-cell.active-drag {
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+            transform: scale(1.18);
+        }
+        .letter-cell.hint-pulse {
+            animation: hintGlow 0.8s infinite alternate;
+            border-radius: 50%;
+            background: rgba(250, 204, 21, 0.65);
+            color: #78350f;
+        }
+        @keyframes hintGlow {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); }
+            100% { transform: scale(1.22); box-shadow: 0 0 16px 6px rgba(245, 158, 11, 0.95); }
+        }
+        /* Animasi Avatar */
+        .avatar-art { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: 50% 75%; }
+        @keyframes avatarBounce { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-8px) scale(1.05); } 70% { transform: translateY(-2px) scale(.99); } }
+        @keyframes avatarShake { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-4px) rotate(-4deg); } 75% { transform: translateX(4px) rotate(4deg); } }
+        @keyframes avatarPanic { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: translateY(-2px) rotate(1.5deg); } }
+        @keyframes avatarBlink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.08); } }
+        @keyframes auraSpin { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 32; } }
+        .anim-happy { animation: avatarBounce .6s ease 2; }
+        .anim-wrong { animation: avatarShake .4s ease 2; }
+        .anim-panic { animation: avatarPanic .45s ease-in-out infinite; }
+        .avatar-idle { animation: avatarBlink 5s ease-in-out infinite; transform-origin: 50% 55%; }
+        .aura-ring { animation: auraSpin 3s linear infinite; }
+        @keyframes popToast {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            20% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -65%) scale(0.9); }
+        }
+        .amazing-toast {
+            animation: popToast 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.08);
+            border-radius: 99px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.32);
+            border-radius: 99px;
+        }
+    </style>
 </head>
 <body>
-<main class="game-container" id="gameApp">
-<h1>Teka Kata Rahsia</h1>
-<p class="subtitle">Teka perkataan berdasarkan pembayang yang diberikan</p>
-​<div class="stats">
-<div>Skor: <strong id="score">0</strong></div>
-<div>Soalan: <strong id="round">1</strong> / <strong id="totalRounds">3</strong></div>
-</div>
-​<div class="clue-box">
-<div class="clue-label">Pembayang</div>
-<div class="clue-text" id="clue">Memuatkan soalan...</div>
-</div>
-​<div class="word-display" id="wordDisplay">_ _ _ _ _</div>
-​<div class="controls">
-<input type="text" id="guessInput" placeholder="Taip huruf atau jawapan penuh..." autocomplete="off" />
-<button id="submitBtn">Teka</button>
-</div>
-​<div class="message" id="message"></div>
-​<div class="footer-actions">
-<button class="secondary" id="hintBtn">Buka 1 Huruf</button>
-<button class="secondary" id="restartBtn">Mula Semula</button>
-</div>
-</main>
-​<!-- Tetingkap Tetapan Kata Laluan -->
-<div class="modal-backdrop" id="authModal" aria-hidden="true">
-<div class="modal-box">
-<h2>Tetapan Keselamatan Kod</h2>
-<p id="authDescription">
-Akses kod sumber dan tetapan disekat. Masukkan kata laluan pentadbir (had: 3 kali cubaan; kunci 1 jam jika gagal).
-</p>
-<div class="controls">
-<input type="password" id="adminPasswordInput" placeholder="Masukkan kata laluan..." autocomplete="off" />
-<button id="verifyPasswordBtn">Sahkan</button>
-</div>
-<div class="message" id="authMessage"></div>
-<pre id="sourceViewer"></pre>
-<div class="modal-actions">
-<button class="secondary" id="closeModalBtn" style="width: 100%;">Tutup</button>
-</div>
-</div>
-</div>
-​<script>
-// =========================================================================
-// LOKASI UBAH PASSWORD DAN MASA KUNCI (EDIT DI BAHAGIAN INI SAHAJA)
-// =========================================================================
-const ADMIN_PASSWORD = "Bentara@250611"; // <-- 1. TUKAR PASSWORD DI SINI
-const MAX_ATTEMPTS = 3;                 // <-- 2. JUMLAH CUBAAN (3 KALI)
-const LOCKOUT_DURATION_MS = 60 * 60 * 1000; // <-- 3. MASA KUNCI: 1 JAM (60 minit * 60 saat * 1000 ms = 3,600,000 ms)
-const LOCKOUT_STORAGE_KEY = "game_sec_lock_until_v1";
-const ATTEMPTS_STORAGE_KEY = "game_sec_attempts_v1";
-// =========================================================================
-​// Logik permainan asas
-const questions = [
-{ clue: "Ibu negeri Kelantan", answer: "KOTA BHARU" },
-{ clue: "Planet yang terkenal dengan gelang besar", answer: "ZUHAL" },
-{ clue: "Bahasa utama untuk logik interaktif di pelayar web", answer: "JAVASCRIPT" }
-];
-​let currentIndex = 0;
-let score = 0;
-let revealed = [];
-​const scoreEl = document.getElementById("score");
-const roundEl = document.getElementById("round");
-const totalRoundsEl = document.getElementById("totalRounds");
-const clueEl = document.getElementById("clue");
-const wordDisplayEl = document.getElementById("wordDisplay");
-const guessInputEl = document.getElementById("guessInput");
-const submitBtnEl = document.getElementById("submitBtn");
-const hintBtnEl = document.getElementById("hintBtn");
-const restartBtnEl = document.getElementById("restartBtn");
-const messageEl = document.getElementById("message");
-​totalRoundsEl.textContent = questions.length;
-​function loadQuestion(index) {
-const q = questions[index];
-clueEl.textContent = q.clue;
-revealed = q.answer.split("").map((ch) => (ch === " " ? " " : "_"));
-renderWord();
-roundEl.textContent = index + 1;
-guessInputEl.value = "";
-messageEl.textContent = "";
-messageEl.className = "message";
-}
-​function renderWord() {
-wordDisplayEl.textContent = revealed.join(" ");
-}
-​function setMessage(text, type = "") {
-messageEl.textContent = text;
-messageEl.className = type ? message ${type} : "message";
-}
-​function handleGuess() {
-const raw = guessInputEl.value.trim().toUpperCase();
-if (!raw) {
-setMessage("Sila masukkan huruf atau jawapan.", "err");
-return;
-}
-​const target = questions[currentIndex].answer;
-​if (raw === target) {
-revealed = target.split("");
-renderWord();
-score += 20;
-scoreEl.textContent = score;
-setMessage("Tahniah! Jawapan tepat.", "ok");
-setTimeout(nextRound, 900);
-return;
-}
-​if (raw.length === 1) {
-let hit = false;
-for (let i = 0; i < target.length; i++) {
-if (target[i] === raw && revealed[i] === "_") {
-revealed[i] = raw;
-hit = true;
-}
-}
-renderWord();
-​if (hit) {
-score += 5;
-scoreEl.textContent = score;
-setMessage(Huruf "${raw}" ada dalam perkataan!, "ok");
-​if (!revealed.includes("_")) {
-score += 10;
-scoreEl.textContent = score;
-setMessage("Perkataan lengkap! Hebat!", "ok");
-setTimeout(nextRound, 900);
-}
-} else {
-setMessage(Huruf "${raw}" tiada dalam perkataan., "err");
-}
-} else {
-setMessage("Jawapan penuh kurang tepat. Cuba lagi!", "err");
-}
-​guessInputEl.value = "";
-guessInputEl.focus();
-}
-​function revealOneLetter() {
-const target = questions[currentIndex].answer;
-const hiddenIndices = [];
-for (let i = 0; i < revealed.length; i++) {
-if (revealed[i] === "_") hiddenIndices.push(i);
-}
-if (hiddenIndices.length === 0) return;
-​const pick = hiddenIndices[Math.floor(Math.random() * hiddenIndices.length)];
-revealed[pick] = target[pick];
-renderWord();
-score = Math.max(0, score - 3);
-scoreEl.textContent = score;
-setMessage(1 huruf dibuka (-3 mata)., "");
-​if (!revealed.includes("_")) {
-setTimeout(nextRound, 800);
-}
-}
-​function nextRound() {
-if (currentIndex + 1 < questions.length) {
-currentIndex += 1;
-loadQuestion(currentIndex);
-} else {
-clueEl.textContent = "Permainan tamat!";
-wordDisplayEl.textContent = "SELESAI";
-setMessage(Skor akhir anda: ${score} mata., "ok");
-}
-}
-​function restartGame() {
-currentIndex = 0;
-score = 0;
-scoreEl.textContent = score;
-loadQuestion(0);
-}
-​submitBtnEl.addEventListener("click", handleGuess);
-guessInputEl.addEventListener("keydown", (e) => {
-if (e.key === "Enter") handleGuess();
-});
-hintBtnEl.addEventListener("click", revealOneLetter);
-restartBtnEl.addEventListener("click", restartGame);
-​loadQuestion(0);
-​// =========================================================================
-// SISTEM KESELAMATAN: SEKAT CTRL+U, DEVTOOLS, KLIK KANAN, DRAG & 1 JAM LOCK
-// =========================================================================
-const authModal = document.getElementById("authModal");
-const adminPasswordInput = document.getElementById("adminPasswordInput");
-const verifyPasswordBtn = document.getElementById("verifyPasswordBtn");
-const closeModalBtn = document.getElementById("closeModalBtn");
-const authMessage = document.getElementById("authMessage");
-const sourceViewer = document.getElementById("sourceViewer");
-​let countdownTimer = null;
-​function getLockUntil() {
-const val = Number(localStorage.getItem(LOCKOUT_STORAGE_KEY) || "0");
-return Number.isFinite(val) ? val : 0;
-}
-​function setLockUntil(timestamp) {
-localStorage.setItem(LOCKOUT_STORAGE_KEY, String(timestamp));
-}
-​function getFailedAttempts() {
-const val = Number(localStorage.getItem(ATTEMPTS_STORAGE_KEY) || "0");
-return Number.isFinite(val) ? val : 0;
-}
-​function setFailedAttempts(count) {
-localStorage.setItem(ATTEMPTS_STORAGE_KEY, String(count));
-}
-​function formatRemainingTime(ms) {
-const totalSeconds = Math.max(1, Math.ceil(ms / 1000));
-const hours = Math.floor(totalSeconds / 3600);
-const minutes = Math.floor((totalSeconds % 3600) / 60);
-const seconds = totalSeconds % 60;
-​const hh = String(hours).padStart(2, "0");
-const mm = String(minutes).padStart(2, "0");
-const ss = String(seconds).padStart(2, "0");
-return ${hh}:${mm}:${ss};
-}
-​function updateLockStateUI() {
-const now = Date.now();
-const lockUntil = getLockUntil();
-​if (lockUntil > now) {
-const remaining = lockUntil - now;
-adminPasswordInput.disabled = true;
-verifyPasswordBtn.disabled = true;
-authMessage.className = "message err";
-authMessage.textContent = Akses dikunci selama 1 jam kerana gagal 3 kali. Baki masa: ${formatRemainingTime(remaining)};
-​if (!countdownTimer) {
-countdownTimer = setInterval(() => {
-const diff = getLockUntil() - Date.now();
-if (diff <= 0) {
-clearInterval(countdownTimer);
-countdownTimer = null;
-setLockUntil(0);
-setFailedAttempts(0);
-adminPasswordInput.disabled = false;
-verifyPasswordBtn.disabled = false;
-authMessage.className = "message ok";
-authMessage.textContent = "Tempoh kunci 1 jam telah tamat. Anda boleh mencuba semula.";
-} else {
-authMessage.className = "message err";
-authMessage.textContent = Akses dikunci selama 1 jam kerana gagal 3 kali. Baki masa: ${formatRemainingTime(diff)};
-}
-}, 1000);
-}
-return true;
-}
-​if (countdownTimer) {
-clearInterval(countdownTimer);
-countdownTimer = null;
-}
-adminPasswordInput.disabled = false;
-verifyPasswordBtn.disabled = false;
-return false;
-}
-​function openPasswordModal(triggerEvent) {
-if (triggerEvent) {
-triggerEvent.preventDefault();
-triggerEvent.stopPropagation();
-}
-sourceViewer.style.display = "none";
-sourceViewer.textContent = "";
-adminPasswordInput.value = "";
-authMessage.textContent = "";
-authMessage.className = "message";
-authModal.classList.add("active");
-authModal.setAttribute("aria-hidden", "false");
-​const isLocked = updateLockStateUI();
-if (!isLocked) {
-setTimeout(() => adminPasswordInput.focus(), 50);
-}
-}
-​function closePasswordModal() {
-authModal.classList.remove("active");
-authModal.setAttribute("aria-hidden", "true");
-adminPasswordInput.value = "";
-sourceViewer.style.display = "none";
-sourceViewer.textContent = "";
-}
-​function verifyAdminPassword() {
-if (updateLockStateUI()) return;
-​const entered = adminPasswordInput.value;
-if (entered === ADMIN_PASSWORD) {
-setFailedAttempts(0);
-setLockUntil(0);
-authMessage.className = "message ok";
-authMessage.textContent = "Kata laluan betul! Kod sumber dibuka.";
-sourceViewer.style.display = "block";
-sourceViewer.textContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-adminPasswordInput.value = "";
-} else {
-const nextAttempts = getFailedAttempts() + 1;
-if (nextAttempts >= MAX_ATTEMPTS) {
-const lockUntil = Date.now() + LOCKOUT_DURATION_MS;
-setLockUntil(lockUntil);
-setFailedAttempts(MAX_ATTEMPTS);
-adminPasswordInput.value = "";
-updateLockStateUI();
-} else {
-setFailedAttempts(nextAttempts);
-const left = MAX_ATTEMPTS - nextAttempts;
-adminPasswordInput.value = "";
-authMessage.className = "message err";
-authMessage.textContent = Kata laluan salah! Baki cubaan: ${left} kali sebelum dikunci 1 jam.;
-adminPasswordInput.focus();
-}
-}
-}
-​verifyPasswordBtn.addEventListener("click", verifyAdminPassword);
-closeModalBtn.addEventListener("click", closePasswordModal);
-adminPasswordInput.addEventListener("keydown", (e) => {
-if (e.key === "Enter") {
-e.preventDefault();
-verifyAdminPassword();
-} else if (e.key === "Escape") {
-closePasswordModal();
-}
-});
-​// Sekat klik kanan
-document.addEventListener("contextmenu", (e) => {
-openPasswordModal(e);
-});
-​// Sekat drag elemen/teks
-document.addEventListener("dragstart", (e) => {
-e.preventDefault();
-});
-​// Sekat Ctrl+U, F12, Ctrl+Shift+I/J/C, Ctrl+S, Ctrl+C, Ctrl+X
-window.addEventListener(
-"keydown",
-(e) => {
-const key = (e.key || "").toLowerCase();
-const isCtrlOrMeta = e.ctrlKey || e.metaKey;
-​const isViewSource = isCtrlOrMeta && !e.shiftKey && key === "u";
-const isDevTools =
-e.key === "F12" ||
-(isCtrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(key));
-​if (isViewSource || isDevTools) {
-openPasswordModal(e);
-return false;
-}
-​if (isCtrlOrMeta && ["s", "c", "x"].includes(key)) {
-e.preventDefault();
-e.stopPropagation();
-return false;
-}
-},
-true
-);
-</script>
+    <!-- Lapisan Corak Dinamik & Bentuk Hiasan -->
+    <div id="bg-pattern-layer" class="dynamic-pattern-layer pattern-home"></div>
+    <div class="floating-shape text-5xl" style="top: 8%; left: 6%;">✨</div>
+    <div class="floating-shape text-6xl" style="top: 18%; right: 8%; animation-delay: 1.5s;">🌸</div>
+    <div class="floating-shape text-5xl" style="bottom: 16%; left: 10%; animation-delay: 3s;">⭐</div>
+    <div class="floating-shape text-6xl" style="bottom: 12%; right: 7%; animation-delay: 2.2s;">🎈</div>
+    <div id="app-root" class="relative z-10 w-full h-full max-w-lg mx-auto flex flex-col overflow-hidden">
+        <!-- =========================================================
+             1. SKRIN UTAMA (HOME SCREEN)
+             ========================================================= -->
+        <section id="screen-home" class="w-full h-full flex flex-col justify-between p-3.5 sm:p-5 overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl px-3 py-1.5 shadow-lg">
+                    <span class="text-sm font-extrabold text-amber-300">🪙 <span id="home-coins">150</span></span>
+                    <span class="text-white/40">|</span>
+                    <span class="text-sm font-extrabold text-sky-200">⭐ <span id="home-stars">0</span></span>
+                </div>
+                <button id="home-noads-btn" onclick="UI.showScreen('screen-premium')" class="btn-game bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 shrink-0 border border-white/30">
+                    <span>🚫</span>
+                    <span>NO ADS</span>
+                </button>
+            </div>
+            <div class="flex flex-col items-center text-center my-1">
+                <div class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-wider text-amber-200 mb-1 border border-white/25 shadow">
+                    <span>🌟</span>
+                    <span>300 LEVEL • 1,500 PERKATAAN MELAYU</span>
+                </div>
+                <h1 class="font-display hero-game-title text-4xl sm:text-5xl font-bold tracking-tight">
+                    WORD HUNT
+                </h1>
+                <p class="text-xs sm:text-sm font-extrabold text-pink-200 tracking-wide">
+                    CARI PERKATAAN BAHASA MELAYU
+                </p>
+                <!-- Kad Avatar Utama -->
+                <div class="w-full max-w-sm bg-white/15 backdrop-blur-md border-2 border-white/30 rounded-3xl p-3 mt-2.5 shadow-2xl">
+                    <div class="flex items-center gap-3">
+                        <div onclick="UI.openAvatarStudio()" class="avatar-safe-box relative w-24 h-28 sm:w-28 sm:h-32 rounded-2xl border-2 border-white shadow-inner flex items-center justify-center cursor-pointer hover:scale-105 transition shrink-0 p-1" style="background: linear-gradient(to bottom, #e0f2fe, #fdf2f8, #e0e7ff) !important;">
+                            <div id="home-hero-avatar" class="w-full h-full"></div>
+                        </div>
+                        <div class="flex-1 min-w-0 text-left flex flex-col justify-between gap-1.5">
+                            <div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Avatar Aktif</div>
+                                <div id="home-player-name" class="font-display font-bold text-lg text-white truncate">Aina</div>
+                                <div class="text-[11px] text-white/90 font-semibold">Tahap Semasa: Level <span id="home-lvl-badge" class="text-emerald-300 font-extrabold">1</span></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-1.5 mt-1">
+                                <button onclick="UI.openAvatarStudio()" class="btn-game bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[11px] py-1.5 px-2 rounded-xl flex items-center justify-center gap-1">
+                                    <span>🎨</span>
+                                    <span>Edit Gaya</span>
+                                </button>
+                                <button onclick="UI.openQuickAddModal()" class="btn-game bg-gradient-to-r from-sky-400 to-indigo-500 text-white font-extrabold text-[11px] py-1.5 px-2 rounded-xl flex items-center justify-center gap-1">
+                                    <span>➕</span>
+                                    <span>Tambah</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-white/20 flex items-center justify-between gap-1.5">
+                        <div id="home-avatar-switcher" class="flex items-center gap-1.5 overflow-x-auto custom-scroll py-0.5 flex-1"></div>
+                        <button onclick="ProfileManager.deleteActivePlayerFromHome()" class="bg-rose-500/35 hover:bg-rose-500/55 border border-rose-300/40 text-rose-100 font-bold text-[11px] px-2.5 py-1.5 rounded-xl shrink-0 transition" title="Padam Avatar Semasa">
+                            🗑️ Padam
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2 w-full max-w-sm mx-auto my-1">
+                <button onclick="GameEngine.startCurrentLevel()" class="btn-game w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-slate-950 font-extrabold text-lg tracking-wide flex items-center justify-center gap-2 border-2 border-white/60">
+                    <span>▶</span>
+                    <span>MAIN (LEVEL <span id="home-next-lvl">1</span>)</span>
+                </button>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="UI.openLevelSelect()" class="btn-game py-2.5 rounded-2xl bg-gradient-to-b from-indigo-500 to-indigo-700 text-white font-bold text-xs flex flex-col items-center justify-center gap-0.5 border border-white/25">
+                        <span class="text-base">🗺️</span>
+                        <span>300 LEVEL</span>
+                    </button>
+                    <button onclick="UI.openAvatarStudio()" class="btn-game py-2.5 rounded-2xl bg-gradient-to-b from-fuchsia-500 to-purple-700 text-white font-bold text-xs flex flex-col items-center justify-center gap-0.5 border border-white/25">
+                        <span class="text-base">👘</span>
+                        <span>STUDIO AVATAR</span>
+                    </button>
+                    <button onclick="UI.openProgress()" class="btn-game py-2.5 rounded-2xl bg-gradient-to-b from-amber-500 to-orange-600 text-white font-bold text-xs flex flex-col items-center justify-center gap-0.5 border border-white/25">
+                        <span class="text-base">🏆</span>
+                        <span>KEMAJUAN</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-white/80 pt-1 px-1">
+                <span>Semua 300 Level Dibuka • Masa 01:30</span>
+                <button onclick="UI.openSettings()" class="underline font-bold text-cyan-200 hover:text-white">⚙️ Tetapan & Profil</button>
+            </div>
+        </section>
+        <!-- =========================================================
+             2. SKRIN PILIH LEVEL (300 LEVEL)
+             ========================================================= -->
+        <section id="screen-levels" class="hidden w-full h-full flex flex-col p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <button onclick="UI.showScreen('screen-home')" class="btn-game bg-white/15 px-3 py-2 rounded-xl font-bold text-sm">
+                    ← Utama
+                </button>
+                <h2 class="font-display text-xl font-bold text-amber-300">PILIH LEVEL (300)</h2>
+                <button id="levels-noads-btn" onclick="UI.showScreen('screen-premium')" class="btn-game bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-[11px] px-2.5 py-2 rounded-xl">
+                    🚫 NO ADS
+                </button>
+            </div>
+            <div id="tier-tabs" class="grid grid-cols-3 gap-1.5 mb-3"></div>
+            <div id="tier-info-bar" class="bg-white/15 backdrop-blur-md rounded-xl px-3 py-2 mb-3 flex items-center justify-between text-xs border border-white/15">
+                <span id="tier-desc" class="font-bold text-cyan-200">Level 1–50: Beginner</span>
+                <span id="tier-stars-count" class="font-extrabold text-amber-300">⭐ 0/150</span>
+            </div>
+            <div id="levels-grid" class="flex-1 overflow-y-auto custom-scroll grid grid-cols-5 gap-2 pr-1 pb-4"></div>
+        </section>
+        <!-- =========================================================
+             3. SKRIN PERMAINAN UTAMA
+             ========================================================= -->
+        <section id="screen-game" class="hidden w-full h-full flex flex-col justify-between p-2.5 sm:p-3.5 relative">
+            <div id="game-top-bar" class="flex items-center justify-between gap-1.5 shrink-0">
+                <div class="flex items-center gap-1.5">
+                    <button onclick="GameEngine.pauseGame()" class="btn-game bg-white/20 hover:bg-white/30 w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm border border-white/25" title="Pause">
+                        ⏸️
+                    </button>
+                    <button onclick="GameEngine.restartLevel()" class="btn-game bg-white/20 hover:bg-white/30 w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm border border-white/25" title="Mula Semula">
+                        🔄
+                    </button>
+                    <div class="bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/25">
+                        <div class="text-[9px] text-amber-200 font-extrabold leading-none">LEVEL</div>
+                        <div id="game-level-num" class="font-display font-bold text-base text-white leading-tight">1</div>
+                    </div>
+                </div>
+                <div id="timer-box" class="bg-slate-900/80 border border-white/25 px-3 py-1 rounded-xl flex items-center gap-1.5 shadow-inner">
+                    <span class="text-sm">⏱️</span>
+                    <span id="game-timer" class="font-display font-bold text-base sm:text-lg tracking-wider text-emerald-300">01:30</span>
+                </div>
+                <button id="game-noads-btn" onclick="GameEngine.openNoAdsFromGame()" class="btn-game bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-[11px] px-2.5 py-2 rounded-xl flex items-center gap-1 border border-white/30 shrink-0">
+                    <span>🚫</span>
+                    <span>NO ADS</span>
+                </button>
+            </div>
+            <!-- 1. KOTAK RUANGAN CLUE DENGAN LATAR BELAKANG CANTIK -->
+            <div id="game-word-card" class="word-bank-card my-1.5 shrink-0">
+                <div id="game-word-banner" class="word-bank-banner px-3 py-1 flex items-center justify-between text-xs">
+                    <span class="flex items-center gap-1.5">
+                        <span id="game-theme-icon" class="text-sm">🐾</span>
+                        <span id="game-theme-title" class="uppercase">HAIWAN</span>
+                    </span>
+                    <span id="game-word-progress" class="bg-black/25 px-2.5 py-0.5 rounded-full text-[11px]">0/5</span>
+                </div>
+                <div id="game-word-list" class="relative z-10 px-2.5 py-2 flex flex-wrap items-center justify-center gap-1.5 font-extrabold text-xs sm:text-sm">
+                </div>
+            </div>
+            <!-- 1. PAPAN CROSSWORD PUZZLE DENGAN LATAR BELAKANG BERCORAK CANTIK -->
+            <div id="grid-area-wrapper" class="flex-1 flex items-center justify-center min-h-0 my-1">
+                <div id="grid-board" class="grid-board-wrapper w-full h-full p-2.5 sm:p-3">
+                    <svg id="grid-svg-layer" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+                    <div id="grid-cells-container" class="w-full h-full grid relative z-20"></div>
+                </div>
+            </div>
+            <!-- BAR BAWAH: Avatar di Kiri + Butang HINT 2 Baris Kemas & Syiling -->
+            <div id="game-bottom-bar" class="flex items-end justify-between gap-2 pt-1 shrink-0">
+                <div class="flex items-center gap-1.5 bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl p-1 pr-2.5 shrink-0 shadow-lg">
+                    <div id="game-avatar-stage" class="avatar-safe-box w-11 h-12 rounded-xl p-0.5 flex items-center justify-center shrink-0" style="background-color: #ffffff !important;"></div>
+                    <div class="flex flex-col">
+                        <span id="game-avatar-name" class="text-[10px] font-extrabold text-white truncate max-w-[70px]">Pemain</span>
+                        <span id="game-avatar-mood-text" class="text-[10px] font-extrabold bg-slate-900/75 text-amber-200 px-1.5 py-0.5 rounded-full text-center">
+                            Fokus!
+                        </span>
+                    </div>
+                </div>
+                <!-- 2. TULISAN HINT DI ATAS, BRAKET DAN COIN DI BAWAH -->
+                <div class="flex-1 flex items-center justify-end gap-1.5">
+                    <button onclick="GameEngine.useHint()" class="btn-game flex-1 max-w-[140px] bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold py-1.5 px-3 rounded-xl flex flex-col items-center justify-center leading-tight border border-white/35">
+                        <span class="text-xs tracking-wider font-black flex items-center gap-1">
+                            <span>💡</span>
+                            <span>HINT</span>
+                        </span>
+                        <span class="text-[11px] font-extrabold text-slate-900 mt-0.5">
+                            (<span id="game-hint-cost">20</span> 🪙)
+                        </span>
+                    </button>
+                    <div class="bg-white/20 border border-white/25 px-2.5 py-3 rounded-xl text-xs font-extrabold text-amber-300 flex items-center gap-1 shrink-0">
+                        <span>🪙</span>
+                        <span id="game-coins-display">0</span>
+                    </div>
+                    <button id="game-sound-btn" onclick="AudioFX.toggleSound()" class="btn-game bg-white/20 hover:bg-white/30 w-10 h-11 rounded-xl flex items-center justify-center text-sm border border-white/25 shrink-0" title="Bunyi">
+                        🔊
+                    </button>
+                </div>
+            </div>
+            <div id="amazing-toast-container" class="pointer-events-none fixed inset-0 z-40"></div>
+        </section>
+        <!-- =========================================================
+             4. SKRIN STUDIO AVATAR CREATOR PLUS (15 KATEGORI LENGKAP)
+             ========================================================= -->
+        <section id="screen-avatar" class="hidden w-full h-full flex flex-col p-3.5 sm:p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <button onclick="UI.showScreen('screen-home')" class="btn-game bg-white/15 px-3 py-2 rounded-xl font-bold text-sm">
+                    ← Utama
+                </button>
+                <div class="bg-amber-400/25 border border-amber-400/40 px-3.5 py-1 rounded-xl text-amber-300 font-extrabold text-sm">
+                    🪙 <span id="studio-coins">0</span>
+                </div>
+                <button id="studio-noads-btn" onclick="UI.showScreen('screen-premium')" class="btn-game bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-[11px] px-2.5 py-2 rounded-xl">
+                    🚫 NO ADS
+                </button>
+            </div>
+            <!-- Paparan Utama Avatar -->
+            <div class="bg-gradient-to-b from-white/20 to-indigo-950/50 backdrop-blur-md border border-white/25 rounded-3xl p-3 flex items-center gap-3.5 mb-2.5 shadow-xl">
+                <div id="studio-avatar-canvas" class="avatar-safe-box w-28 h-32 sm:w-32 sm:h-36 rounded-2xl border-2 border-white flex items-center justify-center shrink-0 shadow-inner p-1" style="background: linear-gradient(to bottom, #e0f2fe, #fdf2f8, #e0e7ff) !important;"></div>
+                <div class="flex-1 min-w-0">
+                    <!-- 3. TIADA PERKATAAN ANIME PADA NAMA & JANTINA -->
+                    <div class="text-[10px] font-extrabold text-amber-300 uppercase tracking-wider">Nama Karakter</div>
+                    <input id="studio-name-input" type="text" maxlength="16" onchange="ProfileManager.renameActivePlayer(this.value)" class="w-full mt-1 bg-white/15 border border-white/30 rounded-xl px-3 py-1.5 text-white font-bold text-sm focus:outline-none focus:border-amber-400" placeholder="Nama Pemain">
+                    <div class="grid grid-cols-2 gap-1.5 mt-2">
+                        <button id="gender-boy-btn" onclick="ProfileManager.setGender('boy')" class="py-1.5 rounded-xl text-xs font-extrabold border transition">
+                            👦 Lelaki
+                        </button>
+                        <button id="gender-girl-btn" onclick="ProfileManager.setGender('girl')" class="py-1.5 rounded-xl text-xs font-extrabold border transition">
+                            👧 Perempuan
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1 mt-2">
+                        <span class="text-[10px] text-white/85 font-bold mr-1">Uji Reaksi:</span>
+                        <button onclick="UI.previewStudioMood('happy')" class="bg-white/20 hover:bg-white/30 text-xs px-2 py-0.5 rounded-lg">😄</button>
+                        <button onclick="UI.previewStudioMood('wrong')" class="bg-white/20 hover:bg-white/30 text-xs px-2 py-0.5 rounded-lg">🤔</button>
+                        <button onclick="UI.previewStudioMood('panic')" class="bg-white/20 hover:bg-white/30 text-xs px-2 py-0.5 rounded-lg">😱</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Bar Skrol 15 Kategori Avatar Creator Plus -->
+            <div id="studio-category-tabs" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-2 mb-1.5 shrink-0"></div>
+            <div id="studio-items-grid" class="flex-1 overflow-y-auto custom-scroll grid grid-cols-2 sm:grid-cols-3 gap-2 pr-1 pb-2"></div>
+        </section>
+        <!-- =========================================================
+             5. SKRIN TETAPAN & PENGURUSAN PROFIL
+             ========================================================= -->
+        <section id="screen-settings" class="hidden w-full h-full flex flex-col p-4 overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <button onclick="UI.showScreen('screen-home')" class="btn-game bg-white/15 px-3 py-2 rounded-xl font-bold text-sm">
+                    ← Utama
+                </button>
+                <h2 class="font-display text-xl font-bold text-amber-300">TETAPAN & PROFIL</h2>
+                <button id="settings-noads-btn" onclick="UI.showScreen('screen-premium')" class="btn-game bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-[11px] px-2.5 py-2 rounded-xl">
+                    🚫 NO ADS
+                </button>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 mb-3">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="font-bold text-sm text-cyan-200">👨‍👩‍👧‍👦 Senarai Profil Avatar</h3>
+                    <span class="text-[11px] text-white/70">Maksimum 5 profil</span>
+                </div>
+                <div id="players-list" class="flex flex-col gap-2 mb-3"></div>
+                <div class="bg-black/25 p-2.5 rounded-xl border border-white/15">
+                    <div class="text-xs font-bold text-amber-300 mb-2">+ Tambah Profil Avatar Baharu</div>
+                    <div class="flex gap-2 mb-2">
+                        <input id="new-player-name" type="text" maxlength="16" placeholder="Tulis nama pemain..." class="flex-1 bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                        <select id="new-player-gender" class="bg-slate-800 border border-white/25 rounded-xl px-2.5 py-2 text-xs text-white font-bold">
+                            <option value="girl">👧 Perempuan</option>
+                            <option value="boy">👦 Lelaki</option>
+                        </select>
+                    </div>
+                    <button onclick="ProfileManager.addNewPlayer('new-player-name', 'new-player-gender')" class="btn-game w-full py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-extrabold text-xs">
+                        CIPTA PROFIL AVATAR
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-sm">Kesan Bunyi Permainan</div>
+                        <div class="text-xs text-white/70">Bunyi pilihan huruf, menang & pemasa</div>
+                    </div>
+                    <button id="settings-sound-toggle" onclick="AudioFX.toggleSound()" class="btn-game px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">
+                        AKTIF (ON)
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- =========================================================
+             6. SKRIN KEMAJUAN
+             ========================================================= -->
+        <section id="screen-progress" class="hidden w-full h-full flex flex-col p-4 overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <button onclick="UI.showScreen('screen-home')" class="btn-game bg-white/15 px-3 py-2 rounded-xl font-bold text-sm">
+                    ← Utama
+                </button>
+                <h2 class="font-display text-xl font-bold text-amber-300">KEMAJUAN SAYA</h2>
+                <button id="progress-noads-btn" onclick="UI.showScreen('screen-premium')" class="btn-game bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-[11px] px-2.5 py-2 rounded-xl">
+                    🚫 NO ADS
+                </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 mb-4">
+                <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3 text-center">
+                    <div class="text-2xl mb-1">✅</div>
+                    <div id="prog-completed" class="font-display font-bold text-xl text-emerald-300">0/300</div>
+                    <div class="text-[11px] text-white/75">Level Selesai</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3 text-center">
+                    <div class="text-2xl mb-1">⭐</div>
+                    <div id="prog-stars" class="font-display font-bold text-xl text-amber-300">0/900</div>
+                    <div class="text-[11px] text-white/75">Jumlah Bintang</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3 text-center">
+                    <div class="text-2xl mb-1">⚡</div>
+                    <div id="prog-xp" class="font-display font-bold text-xl text-cyan-300">0</div>
+                    <div class="text-[11px] text-white/75">Jumlah XP</div>
+                </div>
+            </div>
+            <div id="prog-tiers-breakdown" class="flex flex-col gap-2.5"></div>
+        </section>
+        <!-- =========================================================
+             7. SKRIN PREMIUM / NO ADS
+             ========================================================= -->
+        <section id="screen-premium" class="hidden w-full h-full flex flex-col justify-between p-4 overflow-y-auto custom-scroll">
+            <div class="flex items-center justify-between">
+                <button onclick="UI.returnFromPremium()" class="btn-game bg-white/15 px-3 py-2 rounded-xl font-bold text-sm">
+                    ← Kembali
+                </button>
+                <span class="text-xs font-extrabold bg-amber-400/25 text-amber-300 px-3 py-1 rounded-full border border-amber-400/35">
+                    STATUS: <span id="prem-status-badge">PERCUMA</span>
+                </span>
+            </div>
+            <div class="bg-gradient-to-b from-amber-500/25 via-purple-900/60 to-slate-900/85 border-2 border-amber-400/45 rounded-3xl p-5 text-center my-3 shadow-2xl">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center text-3xl shadow-lg mb-3">
+                    👑
+                </div>
+                <h2 class="font-display text-2xl font-bold text-amber-300">VERSI PREMIUM (NO ADS)</h2>
+                <p class="text-xs text-indigo-100 mt-1">Nikmati permainan mencari perkataan tanpa gangguan pautan iklan selepas setiap 3 level.</p>
+                <div class="text-left bg-black/35 rounded-2xl p-3.5 my-4 flex flex-col gap-2.5 text-xs">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-emerald-400 font-bold text-base">✔</span>
+                        <span><strong>Tiada Lagi Iklan Shopee</strong> selepas setiap 3 level.</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-emerald-400 font-bold text-base">✔</span>
+                        <span><strong>Ikon "NO ADS" Hilang</strong> sepenuhnya dari skrin permainan.</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-emerald-400 font-bold text-base">✔</span>
+                        <span><strong>Bonus +500 Syiling 🪙</strong> untuk membuka aksesori Avatar anda.</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-emerald-400 font-bold text-base">✔</span>
+                        <span>Akses penuh ke semua <strong>300 Level (1,500 Perkataan)</strong>.</span>
+                    </div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-2.5 mb-3 border border-white/15">
+                    <div class="text-[11px] text-white/75">Pakej Sepanjang Hayat</div>
+                    <div class="font-display text-xl font-bold text-white">RM 9.90 / Sekali Bayar</div>
+                </div>
+                <div class="bg-rose-500/25 border border-rose-400/45 rounded-xl px-3 py-1.5 text-[11px] font-extrabold text-rose-200 mb-3">
+                    PREMIUM DEMO – BUKAN PEMBAYARAN SEBENAR
+                </div>
+                <button id="prem-action-btn" onclick="PremiumManager.toggleDemoPremium()" class="btn-game w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-extrabold text-sm tracking-wide">
+                    AKTIFKAN PREMIUM DEMO (BUANG IKLAN)
+                </button>
+            </div>
+            <div class="text-center text-[11px] text-white/60">
+                Struktur sedia disambungkan ke Gerbang Pembayaran / Google Play Billing.
+            </div>
+        </section>
+        <!-- =========================================================
+             8. MODAL TAMBAH AVATAR PANTAS DI HALAMAN UTAMA
+             ========================================================= -->
+        <div id="modal-quick-add" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="bg-slate-900 border-2 border-sky-400/40 rounded-3xl p-5 w-full max-w-xs text-center shadow-2xl">
+                <div class="text-3xl mb-1">✨</div>
+                <h3 class="font-display text-xl font-bold text-amber-300 mb-1">TAMBAH AVATAR BAHARU</h3>
+                <p class="text-xs text-indigo-200 mb-4">Cipta profil karakter baharu terus dari halaman utama.</p>
+                <div class="flex flex-col gap-2.5 text-left mb-4">
+                    <div>
+                        <label class="text-[11px] font-bold text-white/80">Nama Pemain</label>
+                        <input id="quick-player-name" type="text" maxlength="16" placeholder="Contoh: Aina" class="w-full mt-1 bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <!-- 3. JANTINA LELAKI ATAU PEREMPUAN SAHAJA -->
+                        <label class="text-[11px] font-bold text-white/80">Jantina</label>
+                        <select id="quick-player-gender" class="w-full mt-1 bg-slate-800 border border-white/25 rounded-xl px-3 py-2 text-xs text-white font-bold">
+                            <option value="girl">👧 Perempuan</option>
+                            <option value="boy">👦 Lelaki</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="UI.closeQuickAddModal()" class="btn-game flex-1 py-2.5 rounded-xl bg-white/15 text-white font-bold text-xs">
+                        BATAL
+                    </button>
+                    <button onclick="ProfileManager.addNewPlayerFromHome()" class="btn-game flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-extrabold text-xs">
+                        CIPTA & EDIT
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Pause -->
+        <div id="modal-pause" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="bg-slate-900 border border-white/20 rounded-3xl p-6 w-full max-w-xs text-center shadow-2xl">
+                <div class="text-4xl mb-2">⏸️</div>
+                <h3 class="font-display text-2xl font-bold text-white mb-1">PERMAINAN DIJEDA</h3>
+                <p class="text-xs text-indigo-200 mb-5">Pemasa dihentikan sementara.</p>
+                <div class="flex flex-col gap-2.5">
+                    <button onclick="GameEngine.resumeGame()" class="btn-game w-full py-3 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-sm">
+                        ▶ SAMBUNG BERMAIN
+                    </button>
+                    <button onclick="GameEngine.restartLevel()" class="btn-game w-full py-2.5 rounded-xl bg-white/15 text-white font-bold text-xs">
+                        🔄 MULA SEMULA (GRID BAHARU)
+                    </button>
+                    <button onclick="GameEngine.quitToMenu()" class="btn-game w-full py-2.5 rounded-xl bg-rose-500/25 text-rose-200 font-bold text-xs">
+                        🏠 KELUAR KE MENU
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Masa Tamat -->
+        <div id="modal-timeout" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="bg-slate-900 border-2 border-rose-500/50 rounded-3xl p-6 w-full max-w-xs text-center shadow-2xl">
+                <div class="text-5xl mb-2">⏰</div>
+                <h3 class="font-display text-2xl font-bold text-rose-400 mb-1">MASA TAMAT!</h3>
+                <p class="text-xs text-slate-300 mb-5">Jangan putus asa! Cuba lagi dengan susunan grid baharu.</p>
+                <div class="flex flex-col gap-2.5">
+                    <button onclick="GameEngine.restartLevel()" class="btn-game w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-sm">
+                        🔄 CUBA LAGI
+                    </button>
+                    <button onclick="GameEngine.quitToMenu()" class="btn-game w-full py-2.5 rounded-xl bg-white/15 text-white font-bold text-xs">
+                        🏠 MENU UTAMA
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Menang Level -->
+        <div id="modal-win" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="bg-gradient-to-b from-indigo-900 to-slate-950 border-2 border-amber-400/50 rounded-3xl p-6 w-full max-w-xs text-center shadow-2xl">
+                <div id="win-avatar-celebrate" class="avatar-safe-box w-24 h-28 mx-auto mb-1 rounded-2xl p-1" style="background-color: #ffffff !important;"></div>
+                <h3 class="font-display text-2xl font-bold text-amber-300">TAHNIAH!</h3>
+                <p class="text-xs font-extrabold tracking-wider text-emerald-300 mb-3">LEVEL <span id="win-level-num">1</span> SELESAI!</p>
+                <div id="win-stars-row" class="flex justify-center gap-2 text-3xl my-2">
+                    <span>⭐</span><span>⭐</span><span>⭐</span>
+                </div>
+                <div class="bg-black/35 rounded-2xl p-3 my-3 flex flex-col gap-1.5 text-xs border border-white/10">
+                    <div class="flex justify-between">
+                        <span class="text-white/70">Perkataan Dijumpai:</span>
+                        <span class="font-extrabold text-emerald-300">5/5</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-white/70">Masa Digunakan:</span>
+                        <span id="win-time-used" class="font-extrabold text-white">00:35</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-white/70">Ganjaran Syiling:</span>
+                        <span id="win-coins-earned" class="font-extrabold text-amber-300">+30 🪙</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-white/70">Jumlah XP:</span>
+                        <span id="win-xp-earned" class="font-extrabold text-cyan-300">+120 XP</span>
+                    </div>
+                </div>
+                <button onclick="GameEngine.handleNextLevelAction()" class="btn-game w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 text-slate-950 font-extrabold text-sm tracking-wide">
+                    LEVEL SETERUSNYA ➔
+                </button>
+            </div>
+        </div>
+        <!-- Mesej Toast Ringkas -->
+        <div id="global-toast" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 border border-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap">
+        </div>
+    </div>
+    <script>
+    /**
+     * =========================================================================
+     * 1. AVATAR CREATOR PLUS (15 KATEGORI + ASET ZIP + GAYA POSE & EKSPRESI)
+     * =========================================================================
+     */
+    const AvatarRenderer = (() => {
+        const SHOP_ITEMS = {
+            skin: [
+                { id: 'skin_fair', name: 'Putih Cerah', cost: 0, color: '#fff3eb', shade: '#fbd5c1' },
+                { id: 'skin_peach', name: 'Peach Berseri', cost: 0, color: '#ffe5d4', shade: '#f7c1a6' },
+                { id: 'skin_warm', name: 'Kuning Langsat', cost: 0, color: '#fad1b4', shade: '#e8ad89' },
+                { id: 'skin_brown', name: 'Sawo Matang', cost: 30, color: '#e0a985', shade: '#c48662' },
+                { id: 'skin_deep', name: 'Manis Coklat', cost: 40, color: '#b57b5b', shade: '#915b3e' }
+            ],
+            hair: [
+                { id: 'hair_default', name: 'Klasik Pendek', cost: 0, style: 'short' },
+                { id: 'hair_spiky', name: 'Spiky Hero', cost: 40, style: 'spiky' },
+                { id: 'hair_long', name: 'Panjang', cost: 100, style: 'long' },
+                { id: 'hair_twin', name: 'Twin Tails', cost: 130, style: 'twin' },
+                { id: 'hair_wavy', name: 'Ikal Beralun', cost: 110, style: 'wavy' },
+                { id: 'hair_bob', name: 'Bob Cut', cost: 90, style: 'bob' },
+                { id: 'hair_undercut', name: 'Undercut', cost: 125, style: 'undercut' },
+                { id: 'hair_ponytail', name: 'Ekor Kuda', cost: 115, style: 'ponytail' },
+                { id: 'hair_bun', name: 'Sanggul', cost: 115, style: 'bun' },
+                { id: 'hair_messy', name: 'Messy Moden', cost: 95, style: 'messy' },
+                { id: 'hair_braid', name: 'Tocang Sisi', cost: 120, style: 'braid' },
+                { id: 'hair_curly', name: 'Kerinting Comel', cost: 110, style: 'curly' }
+            ],
+            hairColor: [
+                { id: 'hc_black', name: 'Hitam', cost: 0, color: '#29243a' },
+                { id: 'hc_brown', name: 'Coklat', cost: 0, color: '#70432f' },
+                { id: 'hc_blonde', name: 'Blonde', cost: 45, color: '#f2c66d' },
+                { id: 'hc_silver', name: 'Perak', cost: 70, color: '#cbd5e1' },
+                { id: 'hc_pink', name: 'Pink', cost: 70, color: '#f08ab7' },
+                { id: 'hc_blue', name: 'Biru', cost: 80, color: '#4f8edb' },
+                { id: 'hc_purple', name: 'Ungu', cost: 80, color: '#9870d8' },
+                { id: 'hc_red', name: 'Merah', cost: 80, color: '#d94c58' },
+                { id: 'hc_mint', name: 'Mint', cost: 90, color: '#6ccfbd' }
+            ],
+            eyes: [
+                { id: 'eyes_normal', name: 'Mata Bersinar', cost: 0, style: 'anime' },
+                { id: 'eyes_glasses', name: 'Cermin Mata', cost: 50, style: 'glasses' },
+                { id: 'eyes_cool', name: 'Sunglasses', cost: 80, style: 'shades' },
+                { id: 'eyes_star', name: 'Mata Bintang', cost: 110, style: 'star' },
+                { id: 'eyes_sleepy', name: 'Mata Mengantuk', cost: 70, style: 'sleepy' },
+                { id: 'eyes_cat', name: 'Mata Kucing', cost: 100, style: 'cat' },
+                { id: 'eyes_round', name: 'Mata Bulat', cost: 60, style: 'round' },
+                { id: 'eyes_wink', name: 'Kenyit Mata', cost: 85, style: 'wink' }
+            ],
+            eyeColor: [
+                { id: 'ec_blue', name: 'Biru Laut', cost: 0, color: '#398bd4' },
+                { id: 'ec_brown', name: 'Coklat', cost: 0, color: '#87512e' },
+                { id: 'ec_green', name: 'Hijau', cost: 35, color: '#36a879' },
+                { id: 'ec_purple', name: 'Ungu', cost: 50, color: '#9662cf' },
+                { id: 'ec_red', name: 'Merah', cost: 60, color: '#d94e67' },
+                { id: 'ec_gold', name: 'Emas', cost: 65, color: '#d69b28' },
+                { id: 'ec_aqua', name: 'Aqua', cost: 55, color: '#27b8c6' }
+            ],
+            mouthStyle: [
+                { id: 'mouth_smile', name: 'Senyum Manis', cost: 0 },
+                { id: 'mouth_cat', name: 'Senyum Kucing :3', cost: 35 },
+                { id: 'mouth_grin', name: 'Sengih Ceria', cost: 40 },
+                { id: 'mouth_oh', name: 'Terkejut Comel', cost: 30 }
+            ],
+            outfit: [
+                { id: 'outfit_casual', name: 'Kasual', cost: 0, color: '#438bdc', style: 'casual' },
+                { id: 'outfit_hero', name: 'Adiwira', cost: 60, color: '#e84c58', style: 'hero' },
+                { id: 'outfit_emerald', name: 'Jaket Zamrud', cost: 85, color: '#19a77c', style: 'jacket' },
+                { id: 'outfit_royal', name: 'Jubah Diraja', cost: 130, color: '#8b62ce', style: 'royal' },
+                { id: 'outfit_school', name: 'Uniform Sekolah', cost: 75, color: '#315a9a', style: 'school' },
+                { id: 'outfit_hoodie', name: 'Hoodie', cost: 90, color: '#e58aa9', style: 'hoodie' },
+                { id: 'outfit_ninja', name: 'Ninja', cost: 140, color: '#303348', style: 'ninja' },
+                { id: 'outfit_sport', name: 'Jersi Sukan', cost: 80, color: '#f18b36', style: 'sport' },
+                { id: 'outfit_mage', name: 'Jubah Mage', cost: 175, color: '#6552b8', style: 'mage' },
+                { id: 'outfit_baju_melayu', name: 'Baju Tradisi', cost: 120, color: '#0d9488', style: 'tradisi' }
+            ],
+            outfitColor: [
+                { id: 'oc_blue', name: 'Biru', cost: 0, color: '#438bdc' },
+                { id: 'oc_red', name: 'Merah', cost: 25, color: '#e84c58' },
+                { id: 'oc_pink', name: 'Pink', cost: 25, color: '#e58aa9' },
+                { id: 'oc_green', name: 'Hijau', cost: 25, color: '#19a77c' },
+                { id: 'oc_purple', name: 'Ungu', cost: 30, color: '#8b62ce' },
+                { id: 'oc_black', name: 'Hitam', cost: 30, color: '#303348' },
+                { id: 'oc_yellow', name: 'Kuning', cost: 30, color: '#e9b83f' },
+                { id: 'oc_white', name: 'Putih', cost: 30, color: '#e8edf5' }
+            ],
+            shoes: [
+                { id: 'shoes_sneakers', name: 'Sneakers Putih', cost: 0, color: '#f8fafc' },
+                { id: 'shoes_turbo', name: 'But Turbo', cost: 45, color: '#dc454c' },
+                { id: 'shoes_gold', name: 'Kasut Emas', cost: 95, color: '#f2bd43' },
+                { id: 'shoes_boots', name: 'Boot Hitam', cost: 70, color: '#34364c' },
+                { id: 'shoes_pink', name: 'Sneakers Pink', cost: 65, color: '#f09cbe' }
+            ],
+            headwear: [
+                { id: 'head_none', name: 'Tiada', cost: 0 },
+                { id: 'head_crown', name: 'Mahkota', cost: 100 },
+                { id: 'head_cap', name: 'Topi Besbol', cost: 55 },
+                { id: 'head_beanie', name: 'Beanie', cost: 60 },
+                { id: 'head_beret', name: 'Beret', cost: 70 },
+                { id: 'head_bow', name: 'Ribbon', cost: 45 },
+                { id: 'head_hijab', name: 'Tudung Modest', cost: 80 },
+                { id: 'head_halo', name: 'Halo', cost: 150 },
+                { id: 'head_cat', name: 'Telinga Kucing', cost: 90 },
+                { id: 'head_headphones', name: 'Headphone', cost: 85 },
+                { id: 'head_bunny', name: 'Telinga Arnab', cost: 95 }
+            ],
+            faceAccessory: [
+                { id: 'face_none', name: 'Tiada', cost: 0 },
+                { id: 'face_blush', name: 'Pipi Merona', cost: 20 },
+                { id: 'face_mask', name: 'Mask', cost: 45 },
+                { id: 'face_bandage', name: 'Plaster', cost: 40 },
+                { id: 'face_freckles', name: 'Freckles', cost: 35 },
+                { id: 'face_monocle', name: 'Monocle', cost: 60 },
+                { id: 'face_heart', name: 'Stiker Hati', cost: 50 }
+            ],
+            backAccessory: [
+                { id: 'back_none', name: 'Tiada Sayap', cost: 0 },
+                { id: 'back_angel', name: 'Sayap Malaikat', cost: 140 },
+                { id: 'back_fairy', name: 'Sayap Pari-pari', cost: 130 },
+                { id: 'back_cape', name: 'Jubah Wira', cost: 110 },
+                { id: 'back_bag', name: 'Beg Sekolah', cost: 75 }
+            ],
+            accessory: [
+                { id: 'gear_none', name: 'Tiada', cost: 0 },
+                { id: 'gear_magnifier', name: 'Kanta Pembesar', cost: 55 },
+                { id: 'gear_wand', name: 'Tongkat Magis', cost: 140 },
+                { id: 'acc_star', name: 'Bintang Terapung', cost: 65 },
+                { id: 'acc_butterfly', name: 'Rama-rama', cost: 75 },
+                { id: 'acc_book', name: 'Buku Ilmu', cost: 60 },
+                { id: 'acc_shield', name: 'Perisai Mini', cost: 100 },
+                { id: 'acc_flower', name: 'Bunga', cost: 50 },
+                { id: 'acc_music', name: 'Nota Muzik', cost: 65 },
+                { id: 'acc_cat_pet', name: 'Anak Kucing', cost: 150 }
+            ],
+            aura: [
+                { id: 'aura_none', name: 'Tiada Aura', cost: 0, color: 'none' },
+                { id: 'aura_spark', name: 'Sparkle', cost: 50, color: '#ffe27a' },
+                { id: 'aura_blue', name: 'Aura Biru', cost: 80, color: '#65c7ff' },
+                { id: 'aura_pink', name: 'Aura Pink', cost: 80, color: '#ff8fc8' },
+                { id: 'aura_purple', name: 'Aura Ungu', cost: 100, color: '#b79aff' },
+                { id: 'aura_gold', name: 'Aura Emas', cost: 140, color: '#f8ce65' }
+            ],
+            background: [
+                { id: 'bg_plain', name: 'Kosong', cost: 0, color: '#f3f6ff' },
+                { id: 'bg_sky', name: 'Langit', cost: 30, color: '#bde8ff' },
+                { id: 'bg_sunset', name: 'Senja', cost: 45, color: '#ffd1b8' },
+                { id: 'bg_mint', name: 'Mint', cost: 35, color: '#c9f3df' },
+                { id: 'bg_lavender', name: 'Lavender', cost: 35, color: '#e3d5ff' },
+                { id: 'bg_night', name: 'Malam', cost: 60, color: '#29375f' },
+                { id: 'bg_confetti', name: 'Konfeti', cost: 75, color: '#fff0c7' },
+                { id: 'bg_sakura', name: 'Sakura', cost: 80, color: '#ffe4ef' }
+            ]
+        };
+        const DEFAULTS = {
+            skin: 'skin_fair',
+            hair: 'hair_default',
+            hairColor: 'hc_brown',
+            eyes: 'eyes_normal',
+            eyeColor: 'ec_blue',
+            mouthStyle: 'mouth_smile',
+            outfit: 'outfit_casual',
+            outfitColor: 'oc_blue',
+            shoes: 'shoes_sneakers',
+            headwear: 'head_none',
+            faceAccessory: 'face_blush',
+            backAccessory: 'back_none',
+            accessory: 'gear_none',
+            aura: 'aura_none',
+            background: 'bg_plain'
+        };
+        let seq = 0;
+        const get = (cat, id) => SHOP_ITEMS[cat].find(x => x.id === id) || SHOP_ITEMS[cat][0];
+        const safe = (v, d) => typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v) ? v : d;
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+        function renderSVG(player = {}, mood = 'neutral') {
+            const e = { ...DEFAULTS, ...(player.equipped || {}) };
+            if (e.hair === 'hair_golden') e.hairColor = 'hc_blonde';
+            if (e.hair === 'hair_pink') e.hairColor = 'hc_pink';
+            if (e.hair === 'hair_cyan') e.hairColor = 'hc_blue';
+            if (e.gear && e.gear !== 'gear_none') e.accessory = e.gear;
+            if (e.gear === 'gear_crown') e.headwear = 'head_crown';
+            const sk = get('skin', e.skin), ha = get('hair', e.hair), hc = get('hairColor', e.hairColor),
+                ey = get('eyes', e.eyes), ec = get('eyeColor', e.eyeColor), ou = get('outfit', e.outfit),
+                oc = get('outfitColor', e.outfitColor), sh = get('shoes', e.shoes), hd = get('headwear', e.headwear),
+                ac = get('accessory', e.accessory), fa = get('faceAccessory', e.faceAccessory),
+                au = get('aura', e.aura), bg = get('background', e.background);
+            const skin = safe(sk.color, '#fff3eb'), shade = safe(sk.shade, '#fbd5c1'),
+                hair = safe(hc.color, '#70432f'), iris = safe(ec.color, '#398bd4'),
+                shirt = safe(e.outfitColor ? oc.color : ou.color, '#438bdc'), shoe = safe(sh.color, '#fff'),
+                id = 'av' + (++seq), style = ha.style || 'short', os = ou.style || 'casual';
+            // Aksesori Belakang (Sayap / Jubah / Beg)
+            let backItem = '';
+            if (e.backAccessory === 'back_angel') {
+                backItem = `<g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3">
+                    <path d="M31 82Q8 65 11 86Q16 96 31 94Z"/>
+                    <path d="M69 82Q92 65 89 86Q84 96 69 94Z"/>
+                </g>`;
+            } else if (e.backAccessory === 'back_fairy') {
+                backItem = `<g fill="#bae6fd" fill-opacity="0.78" stroke="#38bdf8" stroke-width="1.2">
+                    <path d="M32 82Q9 58 14 82Q19 92 32 90Z"/>
+                    <path d="M68 82Q91 58 86 82Q81 92 68 90Z"/>
+                    <path d="M32 90Q14 92 18 103Q26 105 33 96Z"/>
+                    <path d="M68 90Q86 92 82 103Q74 105 67 96Z"/>
+                </g>`;
+            } else if (e.backAccessory === 'back_cape') {
+                backItem = `<path d="M28 83L16 107L84 107L72 83Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2"/>`;
+            } else if (e.backAccessory === 'back_bag') {
+                backItem = `<rect x="21" y="83" width="10" height="17" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+                            <rect x="69" y="83" width="10" height="17" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>`;
+            }
+            // Gaya Mata dengan Kilauan (Highlight)
+            let eye = `<g class="avatar-idle"><ellipse cx="39" cy="56" rx="7.5" ry="10" fill="white"/><ellipse cx="61" cy="56" rx="7.5" ry="10" fill="white"/><ellipse cx="39" cy="57" rx="5" ry="7.5" fill="${iris}"/><ellipse cx="61" cy="57" rx="5" ry="7.5" fill="${iris}"/><ellipse cx="39" cy="60" rx="2.8" ry="4.5" fill="#17243d"/><ellipse cx="61" cy="60" rx="2.8" ry="4.5" fill="#17243d"/><circle cx="37" cy="52" r="2.7" fill="white"/><circle cx="59" cy="52" r="2.7" fill="white"/><circle cx="41.5" cy="61" r="1.2" fill="white" opacity="0.85"/><circle cx="63.5" cy="61" r="1.2" fill="white" opacity="0.85"/><path d="M31 51Q39 42 47 51M53 51Q61 42 69 51" fill="none" stroke="#33283c" stroke-width="2.8"/></g>`;
+            if (ey.style === 'cat') eye = `<g class="avatar-idle"><ellipse cx="39" cy="56" rx="7.5" ry="9.5" fill="white"/><ellipse cx="61" cy="56" rx="7.5" ry="9.5" fill="white"/><ellipse cx="39" cy="57" rx="4.5" ry="7.2" fill="${iris}"/><ellipse cx="61" cy="57" rx="4.5" ry="7.2" fill="${iris}"/><ellipse cx="39" cy="57" rx="1.6" ry="5.5" fill="#17243d"/><ellipse cx="61" cy="57" rx="1.6" ry="5.5" fill="#17243d"/><circle cx="37" cy="52" r="2.4" fill="white"/><circle cx="59" cy="52" r="2.4" fill="white"/><path d="M30 50Q39 41 47 51M53 51Q61 41 70 50" fill="none" stroke="#33283c" stroke-width="2.8"/></g>`;
+            if (ey.style === 'round') eye = `<g class="avatar-idle"><circle cx="39" cy="56" r="8.5" fill="white"/><circle cx="61" cy="56" r="8.5" fill="white"/><circle cx="39" cy="57" r="5.8" fill="${iris}"/><circle cx="61" cy="57" r="5.8" fill="${iris}"/><circle cx="39" cy="58" r="3" fill="#17243d"/><circle cx="61" cy="58" r="3" fill="#17243d"/><circle cx="36.5" cy="53" r="2.8" fill="white"/><circle cx="58.5" cy="53" r="2.8" fill="white"/></g>`;
+            if (ey.style === 'wink') eye = `<g><ellipse cx="39" cy="56" rx="7.5" ry="10" fill="white"/><ellipse cx="39" cy="57" rx="5" ry="7.5" fill="${iris}"/><ellipse cx="39" cy="60" rx="2.8" ry="4.5" fill="#17243d"/><circle cx="37" cy="52" r="2.7" fill="white"/><path d="M31 51Q39 42 47 51" fill="none" stroke="#33283c" stroke-width="2.8"/><path d="M53 57Q61 49 69 57" fill="none" stroke="#33283c" stroke-width="3" stroke-linecap="round"/></g>`;
+            if (ey.style === 'shades') eye = `<path d="M30 49Q39 45 48 50L46 61Q38 66 32 60ZM52 50Q61 45 70 49L68 60Q62 66 54 61Z" fill="#18243b"/><path d="M48 53H52" stroke="#18243b" stroke-width="3"/><path d="M34 51L41 59" stroke="white" stroke-width="1.3" opacity="0.45"/>`;
+            if (ey.style === 'star') eye = `<g fill="#f8c84d" stroke="#b45309" stroke-width="0.8"><path d="M39 46L42 53L49 54L44 59L45 66L39 62L33 66L34 59L29 54L36 53Z"/><path d="M61 46L64 53L71 54L66 59L67 66L61 62L55 66L56 59L51 54L58 53Z"/></g>`;
+            if (ey.style === 'sleepy') eye = `<path d="M31 55Q39 49 47 55Q40 62 31 55ZM53 55Q61 49 69 55Q60 62 53 55Z" fill="white" stroke="#33283c" stroke-width="2.5"/><circle cx="39" cy="56" r="3" fill="${iris}"/><circle cx="61" cy="56" r="3" fill="${iris}"/>`;
+            if (ey.style === 'glasses') eye += `<g fill="none" stroke="#29334b" stroke-width="2"><rect x="29" y="47" width="19" height="18" rx="5"/><rect x="52" y="47" width="19" height="18" rx="5"/><path d="M48 54H52"/></g>`;
+            // Rambut Hadapan & Belakang
+            let fringe = `<path d="M25 49Q21 26 41 22Q61 15 73 31Q80 40 75 51Q67 42 62 43Q55 52 50 44Q42 39 37 49Q31 43 25 49Z" fill="${hair}" stroke="#33283c" stroke-width="1.2"/>`;
+            if (['spiky', 'messy'].includes(style)) fringe = `<path d="M25 49L29 28L40 34L48 15L55 31L69 20L67 36L76 49Q64 42 58 46Q48 37 40 48Q32 42 25 49Z" fill="${hair}" stroke="#33283c" stroke-width="1.2"/>`;
+            let back = '';
+            if (['long', 'wavy'].includes(style)) back = `<path d="M27 42Q20 62 25 91Q31 98 37 85L36 49ZM73 42Q80 62 75 91Q69 98 63 85L64 49Z" fill="${hair}"/>`;
+            if (style === 'twin') back = `<path d="M27 38Q10 39 16 65Q21 73 27 62M73 38Q90 39 84 65Q79 73 73 62" fill="${hair}" stroke="#33283c" stroke-width="2"/>`;
+            if (style === 'ponytail') back = `<path d="M67 35Q91 32 83 59Q80 69 74 70Q83 50 67 48Z" fill="${hair}"/>`;
+            if (style === 'braid') back = `<path d="M28 45Q20 65 25 89Q29 93 33 88Q30 68 35 48Z" fill="${hair}" stroke="#33283c" stroke-width="1.2"/>`;
+            if (style === 'curly') back = `<g fill="${hair}"><circle cx="24" cy="48" r="8"/><circle cx="22" cy="60" r="8"/><circle cx="25" cy="72" r="7"/><circle cx="76" cy="48" r="8"/><circle cx="78" cy="60" r="8"/><circle cx="75" cy="72" r="7"/></g>`;
+            if (style === 'bob') back = `<path d="M26 42Q18 61 29 76L35 70L34 45M74 42Q82 61 71 76L65 70L66 45" fill="${hair}"/>`;
+            if (style === 'bun') back = `<circle cx="50" cy="22" r="9" fill="${hair}"/>`;
+            if (style === 'undercut') fringe = `<path d="M25 48Q25 25 46 22Q67 18 76 40Q63 35 55 40Q42 34 25 48Z" fill="${hair}"/>`;
+            // Gaya Mulut
+            let mouth = `<path d="M43 70Q50 76 57 70" fill="none" stroke="#be185d" stroke-width="2.2" stroke-linecap="round"/>`;
+            if (e.mouthStyle === 'mouth_cat') mouth = `<path d="M42 70Q46 75 50 70Q54 75 58 70" fill="none" stroke="#be185d" stroke-width="2.2" stroke-linecap="round"/>`;
+            if (e.mouthStyle === 'mouth_grin') mouth = `<path d="M42 69Q50 79 58 69Z" fill="white" stroke="#be185d" stroke-width="1.8"/>`;
+            if (e.mouthStyle === 'mouth_oh') mouth = `<circle cx="50" cy="71" r="3.2" fill="#f43f5e"/>`;
+            if (mood === 'happy' || mood === 'win') mouth = `<path d="M40 67Q50 83 60 67Q50 73 40 67Z" fill="#e11d48"/><path d="M44 70Q50 75 56 70" stroke="white" stroke-width="2"/>`;
+            if (mood === 'wrong') mouth = `<path d="M43 74Q50 67 57 74" fill="none" stroke="#be185d" stroke-width="2.4"/>`;
+            if (mood === 'panic' || mood === 'timeout') mouth = `<ellipse cx="50" cy="72" rx="4" ry="5.5" fill="#e11d48"/>`;
+            // Baju & Tangan
+            let clothes = `<path d="M29 84Q37 79 44 80L50 87L56 80Q65 79 71 84Q77 93 76 105Q50 110 24 105Q23 93 29 84Z" fill="url(#${id}shirt)" stroke="#29334f" stroke-width="1.2"/>`;
+            if (os === 'hero') clothes += `<path d="M30 86L20 103L29 105L39 89M70 86L80 103L71 105L61 89" fill="#f5c34d"/><path d="M45 91L50 86L55 91L50 98Z" fill="white"/>`;
+            if (os === 'school') clothes += `<path d="M43 81L50 89L57 81" fill="white"/><path d="M50 89L47 99L53 99Z" fill="#d84b59"/>`;
+            if (os === 'hoodie') clothes += `<path d="M39 81Q50 95 61 81" fill="none" stroke="#f7c5d7" stroke-width="4"/>`;
+            if (os === 'ninja') clothes += `<path d="M31 89H69L66 96H34Z" fill="#171b2b"/>`;
+            if (['royal', 'mage'].includes(os)) clothes += `<path d="M30 86L20 108L50 103L80 108L70 86L57 91L50 86L43 91Z" fill="${shirt}" stroke="#f6d36c" stroke-width="1.5"/>`;
+            if (os === 'sport') clothes += `<path d="M50 87V104M34 92L42 94M66 92L58 94" stroke="white" stroke-width="2.5"/>`;
+            if (os === 'tradisi') clothes += `<path d="M30 96H70V104H30Z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/><circle cx="50" cy="89" r="1.5" fill="#fde047"/><circle cx="50" cy="93" r="1.5" fill="#fde047"/>`;
+            // Topi & Hijab
+            let hat = '';
+            if (e.headwear === 'head_crown') hat = `<path d="M35 28L32 14L42 21L50 10L58 21L68 14L65 29Z" fill="#f7cf52" stroke="#ad7b27" stroke-width="1.4"/>`;
+            if (e.headwear === 'head_cap') hat = `<path d="M28 35Q32 17 51 20Q68 20 72 36L76 40Q50 43 24 40Z" fill="#e85d5d"/>`;
+            if (e.headwear === 'head_beanie') hat = `<path d="M28 37Q28 17 50 18Q72 17 72 37Z" fill="#75a9df"/><path d="M28 36H72" stroke="white" stroke-width="4"/>`;
+            if (e.headwear === 'head_beret') hat = `<path d="M28 34Q31 15 54 17Q73 18 74 31Q58 37 28 34Z" fill="#ba6b88"/>`;
+            if (e.headwear === 'head_bow') hat = `<path d="M30 28Q17 17 18 31Q22 40 34 34L50 31L66 34Q78 40 82 31Q83 17 70 28L52 35L48 35Z" fill="#f17eae"/><circle cx="50" cy="33" r="4" fill="#ffd36e"/>`;
+            if (e.headwear === 'head_hijab') hat = `<path d="M25 41Q26 16 50 17Q74 16 75 41Q83 62 73 88Q50 98 27 88Q17 62 25 41Z" fill="#8a72bd" stroke="#57477d" stroke-width="1.5"/><path d="M31 44Q32 25 50 24Q68 25 69 44Q64 37 50 38Q36 37 31 44Z" fill="${skin}"/>`;
+            if (e.headwear === 'head_halo') hat = `<ellipse cx="50" cy="15" rx="16" ry="5" fill="none" stroke="#f7d66b" stroke-width="3"/>`;
+            if (e.headwear === 'head_cat') hat = `<path d="M28 37L25 15L43 29M57 29L75 15L72 37Z" fill="${hair}" stroke="#33283c"/>`;
+            if (e.headwear === 'head_bunny') hat = `<g fill="#ffffff" stroke="#f472b6" stroke-width="1.5"><ellipse cx="36" cy="16" rx="5" ry="15" transform="rotate(-12 36 16)"/><ellipse cx="64" cy="16" rx="5" ry="15" transform="rotate(12 64 16)"/></g>`;
+            if (e.headwear === 'head_headphones') hat = `<path d="M25 54Q22 19 50 19Q78 19 75 54" fill="none" stroke="#46516d" stroke-width="5"/><rect x="21" y="49" width="9" height="17" rx="4" fill="#ef8ab0"/><rect x="70" y="49" width="9" height="17" rx="4" fill="#ef8ab0"/>`;
+            // Hiasan Muka
+            let face = '';
+            if (e.faceAccessory === 'face_mask') face = `<path d="M34 65Q50 60 66 65L64 77Q50 83 36 77Z" fill="#8bd5d0" stroke="#438f91"/>`;
+            if (e.faceAccessory === 'face_bandage') face = `<rect x="59" y="59" width="12" height="5" rx="2" transform="rotate(-22 59 59)" fill="#fff0c7" stroke="#d6b88b"/>`;
+            if (e.faceAccessory === 'face_freckles') face = `<g fill="#a76d57"><circle cx="34" cy="67" r="1"/><circle cx="38" cy="69" r=".8"/><circle cx="42" cy="67" r=".8"/><circle cx="58" cy="67" r=".8"/><circle cx="62" cy="69" r=".8"/><circle cx="66" cy="67" r="1"/></g>`;
+            if (e.faceAccessory === 'face_monocle') face = `<circle cx="61" cy="56" r="10" fill="none" stroke="#e3b84f" stroke-width="1.7"/>`;
+            if (e.faceAccessory === 'face_heart') face = `<path d="M64 64C64 62 61 62 61 64C61 66 64 68 64 68C64 68 67 66 67 64C67 62 64 62 64 64Z" fill="#f43f5e"/>`;
+            // Peralatan & Haiwan Peliharaan Mini
+            let prop = '';
+            if (e.accessory === 'gear_magnifier') prop = `<g transform="translate(78 79)"><circle r="7" fill="#bcecff" fill-opacity=".45" stroke="#52627d" stroke-width="2"/><path d="M5 5L11 12" stroke="#52627d" stroke-width="3"/></g>`;
+            if (e.accessory === 'gear_wand') prop = `<g transform="translate(78 80)"><path d="M0 2L-8 17" stroke="#8b5cf6" stroke-width="3"/><path d="M0 -6L2 -1L7 0L2 2L0 7L-2 2L-7 0L-2 -1Z" fill="#f8d45d"/></g>`;
+            if (e.accessory === 'acc_star') prop = `<path d="M80 70L83 77L91 78L85 83L87 91L80 87L73 91L75 83L69 78L77 77Z" fill="#f8cf59"/>`;
+            if (e.accessory === 'acc_butterfly') prop = `<g transform="translate(80 78)" fill="#ed8bbd"><ellipse cx="-5" cy="-3" rx="5" ry="7"/><ellipse cx="5" cy="-3" rx="5" ry="7"/><ellipse cx="-4" cy="5" rx="4" ry="5"/><ellipse cx="4" cy="5" rx="4" ry="5"/></g>`;
+            if (e.accessory === 'acc_book') prop = `<g transform="translate(78 83)"><path d="M-10 -7Q-3 -10 0 -5Q4 -10 10 -7V8Q4 5 0 10Q-4 5 -10 8Z" fill="#f2c66d" stroke="#855e2a"/><path d="M0 -5V9" stroke="#855e2a"/></g>`;
+            if (e.accessory === 'acc_shield') prop = `<path d="M80 72L91 76L89 88Q84 95 80 97Q76 95 71 88L69 76Z" fill="#79aee8" stroke="#355b8d"/>`;
+            if (e.accessory === 'acc_flower') prop = `<g transform="translate(78 78)" fill="#f18bb3"><circle cy="-5" r="4"/><circle cx="5" r="4"/><circle cy="5" r="4"/><circle cx="-5" r="4"/><circle r="3" fill="#f8d45d"/></g>`;
+            if (e.accessory === 'acc_music') prop = `<text x="74" y="89" font-size="20" fill="#8766cb">♫</text>`;
+            if (e.accessory === 'acc_cat_pet') prop = `<g transform="translate(82 95)"><circle r="8" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/><path d="M-6 -6L-7 -12L-2 -8M6 -6L7 -12L2 -8" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/><circle cx="-3" cy="-1" r="1.2" fill="#1e293b"/><circle cx="3" cy="-1" r="1.2" fill="#1e293b"/><path d="M-2 2Q0 4 2 2" fill="none" stroke="#be185d" stroke-width="1.2"/></g>`;
+            const bgc = safe(bg.color, '#f3f6ff');
+            const background = e.background === 'bg_plain' ? '' : `<rect x="3" y="3" width="94" height="106" rx="22" style="fill:${bgc} !important"/>`;
+            const aura = au.color === 'none' ? '' : `<ellipse class="aura-ring" cx="50" cy="59" rx="43" ry="52" fill="none" stroke="${safe(au.color, '#ffe27a')}" stroke-width="2.6" stroke-dasharray="4 4"/>`;
+            const blush = e.faceAccessory === 'face_blush' ? 0.68 : 0.38;
+            const brows = `<path d="M32 45Q39 41 46 45M54 45Q61 41 68 45" fill="none" stroke="${hair}" stroke-width="2.4" stroke-linecap="round"/>`;
+            const fx = (mood === 'happy' || mood === 'win')
+                ? `<g fill="#ffd45e"><path d="M13 26L16 33L23 36L16 39L13 46L10 39L3 36L10 33Z"/><path d="M85 25L87 30L93 32L87 34L85 40L82 34L76 32L82 30Z"/></g>`
+                : (mood === 'wrong' ? `<text x="79" y="25" font-size="13" fill="#63718c">?</text>`
+                : (mood === 'panic' || mood === 'timeout' ? `<path d="M82 31Q89 39 82 46Q75 39 82 31Z" fill="#72d3f5"/>` : ''));
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 114" class="avatar-art" role="img" aria-label="Avatar ${esc(mood)}" style="color-scheme: only light !important;">
+            <defs>
+                <radialGradient id="${id}s" cx="42%" cy="32%" r="72%">
+                    <stop offset="0%" style="stop-color:#fffaf5 !important"/>
+                    <stop offset="55%" style="stop-color:${skin} !important"/>
+                    <stop offset="100%" style="stop-color:${shade} !important"/>
+                </radialGradient>
+                <linearGradient id="${id}shirt" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" style="stop-color:${shirt} !important"/>
+                    <stop offset="100%" style="stop-color:#312e81 !important"/>
+                </linearGradient>
+            </defs>
+            ${background}${aura}<ellipse cx="50" cy="109" rx="22" ry="3" fill="#64748b" opacity=".16"/>
+            <g>${backItem}${back}
+            <path d="M43 78V86Q50 91 57 86V78Z" style="fill:${shade} !important"/>${clothes}
+            <path d="M39 100L38 106M61 100L62 106" stroke="#29334f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M30 105Q39 102 45 106Q46 110 39 110L29 109ZM55 106Q61 102 70 105L71 109Q62 111 54 109Z" style="fill:${shoe} !important" stroke="#29334f"/>
+            <ellipse cx="26" cy="59" rx="5" ry="7" style="fill:${skin} !important"/><ellipse cx="74" cy="59" rx="5" ry="7" style="fill:${skin} !important"/>
+            <path d="M29 45Q29 28 50 27Q71 28 71 45L69 68Q66 82 50 84Q34 82 31 68Z" style="fill:url(#${id}s) !important" stroke="#f2a68d" stroke-width="0.9"/>
+            <ellipse cx="34" cy="68" rx="6.5" ry="3" fill="#fb7185" opacity="${blush}"/><ellipse cx="66" cy="68" rx="6.5" ry="3" fill="#fb7185" opacity="${blush}"/>
+            ${brows}${eye}<path d="M50 63Q48 66 50 66" fill="none" stroke="#e0826d" stroke-width="1.1"/>${mouth}${face}${fringe}${hat}${prop}${fx}</g></svg>`;
+        }
+        function getItems(category) {
+            return (SHOP_ITEMS[category] || []).map(x => ({ ...x }));
+        }
+        return { SHOP_ITEMS, DEFAULTS: { ...DEFAULTS }, renderSVG, getItems };
+    })();
+    /**
+     * =========================================================================
+     * 2. TEMA WARNA & CORAK LATAR BELAKANG (ADAPTIF LIGHT & DARK MODE)
+     * =========================================================================
+     */
+    const ThemeManager = (() => {
+        let currentActiveLevel = null;
+        const LEVEL_THEMES = [
+            {
+                // Tema 1: Emas Madu & Lavender
+                start: '#2e1065', mid: '#6d28d9', end: '#be185d', pattern: 'pattern-dots',
+                bannerBg: 'linear-gradient(90deg, #ec4899, #f97316, #eab308)',
+                light: {
+                    boardBg: 'linear-gradient(145deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%)',
+                    boardPattern: 'radial-gradient(rgba(217, 119, 6, 0.16) 2px, transparent 2px)',
+                    boardBorder: '#fbbf24',
+                    clueBg: 'linear-gradient(135deg, #ffffff 0%, #fffbeb 100%)',
+                    clueBorder: '#fcd34d',
+                    pillBg: '#ffffff', pillBorder: '#f59e0b', pillText: '#78350f', cellText: '#311042'
+                },
+                dark: {
+                    boardBg: 'linear-gradient(145deg, #272018 0%, #382a19 55%, #4a351c 100%)',
+                    boardPattern: 'radial-gradient(rgba(251, 191, 36, 0.16) 2px, transparent 2px)',
+                    boardBorder: '#d97706',
+                    clueBg: 'linear-gradient(135deg, #1e1b24 0%, #2e2418 100%)',
+                    clueBorder: '#b45309',
+                    pillBg: '#2b231a', pillBorder: '#f59e0b', pillText: '#fde68a', cellText: '#fef3c7'
+                }
+            },
+            {
+                // Tema 2: Biru Laut & Awan
+                start: '#0f172a', mid: '#0284c7', end: '#0d9488', pattern: 'pattern-waves',
+                bannerBg: 'linear-gradient(90deg, #0284c7, #06b6d4, #10b981)',
+                light: {
+                    boardBg: 'linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%)',
+                    boardPattern: 'radial-gradient(rgba(2, 132, 199, 0.15) 2.2px, transparent 2.2px)',
+                    boardBorder: '#38bdf8',
+                    clueBg: 'linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%)',
+                    clueBorder: '#7dd3fc',
+                    pillBg: '#ffffff', pillBorder: '#0284c7', pillText: '#0c4a6e', cellText: '#0f172a'
+                },
+                dark: {
+                    boardBg: 'linear-gradient(145deg, #0f1c2e 0%, #162a45 55%, #1d385c 100%)',
+                    boardPattern: 'radial-gradient(rgba(56, 189, 248, 0.16) 2.2px, transparent 2.2px)',
+                    boardBorder: '#0284c7',
+                    clueBg: 'linear-gradient(135deg, #0f172a 0%, #162840 100%)',
+                    clueBorder: '#0369a1',
+                    pillBg: '#13243b', pillBorder: '#38bdf8', pillText: '#bae6fd', cellText: '#e0f2fe'
+                }
+            },
+            {
+                // Tema 3: Sakura Pink & Pic
+                start: '#311042', mid: '#c026d3', end: '#ea580c', pattern: 'pattern-diamonds',
+                bannerBg: 'linear-gradient(90deg, #db2777, #e11d48, #f97316)',
+                light: {
+                    boardBg: 'linear-gradient(145deg, #fdf2f8 0%, #fce7f3 55%, #fbcfe8 100%)',
+                    boardPattern: 'radial-gradient(rgba(219, 39, 119, 0.15) 2px, transparent 2px)',
+                    boardBorder: '#f472b6',
+                    clueBg: 'linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%)',
+                    clueBorder: '#f9a8d4',
+                    pillBg: '#ffffff', pillBorder: '#ec4899', pillText: '#831843', cellText: '#3b0764'
+                },
+                dark: {
+                    boardBg: 'linear-gradient(145deg, #2b1424 0%, #3d1b32 55%, #4f2140 100%)',
+                    boardPattern: 'radial-gradient(rgba(244, 114, 182, 0.16) 2px, transparent 2px)',
+                    boardBorder: '#db2777',
+                    clueBg: 'linear-gradient(135deg, #21121d 0%, #33192b 100%)',
+                    clueBorder: '#be185d',
+                    pillBg: '#36192c', pillBorder: '#f472b6', pillText: '#fbcfe8', cellText: '#fce7f3'
+                }
+            },
+            {
+                // Tema 4: Pudina Zamrud & Limau
+                start: '#064e3b', mid: '#059669', end: '#2563eb', pattern: 'pattern-stripes',
+                bannerBg: 'linear-gradient(90deg, #059669, #10b981, #0ea5e9)',
+                light: {
+                    boardBg: 'linear-gradient(145deg, #ecfdf5 0%, #d1fae5 55%, #a7f3d0 100%)',
+                    boardPattern: 'radial-gradient(rgba(5, 150, 105, 0.16) 2px, transparent 2px)',
+                    boardBorder: '#34d399',
+                    clueBg: 'linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)',
+                    clueBorder: '#6ee7b7',
+                    pillBg: '#ffffff', pillBorder: '#10b981', pillText: '#064e3b', cellText: '#022c22'
+                },
+                dark: {
+                    boardBg: 'linear-gradient(145deg, #0d2620 0%, #13382f 55%, #184a3e 100%)',
+                    boardPattern: 'radial-gradient(rgba(52, 211, 153, 0.16) 2px, transparent 2px)',
+                    boardBorder: '#059669',
+                    clueBg: 'linear-gradient(135deg, #0b1f1a 0%, #123029 100%)',
+                    clueBorder: '#047857',
+                    pillBg: '#12332b', pillBorder: '#34d399', pillText: '#a7f3d0', cellText: '#d1fae5'
+                }
+            },
+            {
+                // Tema 5: Ungu Angkasa & Violet
+                start: '#3b0764', mid: '#9333ea', end: '#e11d48', pattern: 'pattern-grid',
+                bannerBg: 'linear-gradient(90deg, #7c3aed, #c026d3, #ec4899)',
+                light: {
+                    boardBg: 'linear-gradient(145deg, #f5f3ff 0%, #ede9fe 55%, #ddd6fe 100%)',
+                    boardPattern: 'radial-gradient(rgba(124, 58, 237, 0.15) 2px, transparent 2px)',
+                    boardBorder: '#a78bfa',
+                    clueBg: 'linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%)',
+                    clueBorder: '#c4b5fd',
+                    pillBg: '#ffffff', pillBorder: '#8b5cf6', pillText: '#4c1d95', cellText: '#1e1b4b'
+                },
+                dark: {
+                    boardBg: 'linear-gradient(145deg, #1e1633 0%, #2a1f47 55%, #37285c 100%)',
+                    boardPattern: 'radial-gradient(rgba(167, 139, 250, 0.16) 2px, transparent 2px)',
+                    boardBorder: '#7c3aed',
+                    clueBg: 'linear-gradient(135deg, #171226 0%, #241b3b 100%)',
+                    clueBorder: '#6d28d9',
+                    pillBg: '#271e42', pillBorder: '#a78bfa', pillText: '#ddd6fe', cellText: '#ede9fe'
+                }
+            }
+        ];
+        function isDarkMode() {
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function applyHomeTheme() {
+            currentActiveLevel = null;
+            document.documentElement.style.setProperty('--bg-grad-start', '#2e1065');
+            document.documentElement.style.setProperty('--bg-grad-mid', '#701a75');
+            document.documentElement.style.setProperty('--bg-grad-end', '#1e3a8a');
+            const layer = document.getElementById('bg-pattern-layer');
+            if (layer) layer.className = 'dynamic-pattern-layer pattern-home';
+        }
+        function applyLevelTheme(levelNum) {
+            currentActiveLevel = levelNum;
+            const theme = LEVEL_THEMES[(levelNum - 1) % LEVEL_THEMES.length];
+            const palette = isDarkMode() ? theme.dark : theme.light;
+            const root = document.documentElement.style;
+            root.setProperty('--bg-grad-start', theme.start);
+            root.setProperty('--bg-grad-mid', theme.mid);
+            root.setProperty('--bg-grad-end', theme.end);
+            root.setProperty('--board-bg', palette.boardBg);
+            root.setProperty('--board-pattern', palette.boardPattern);
+            root.setProperty('--board-border', palette.boardBorder);
+            root.setProperty('--clue-bg', palette.clueBg);
+            root.setProperty('--clue-border', palette.clueBorder);
+            root.setProperty('--pill-bg', palette.pillBg);
+            root.setProperty('--pill-border', palette.pillBorder);
+            root.setProperty('--pill-text', palette.pillText);
+            root.setProperty('--cell-text', palette.cellText);
+            const banner = document.getElementById('game-word-banner');
+            if (banner) banner.style.background = theme.bannerBg;
+            const layer = document.getElementById('bg-pattern-layer');
+            if (layer) layer.className = `dynamic-pattern-layer ${theme.pattern}`;
+        }
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                if (currentActiveLevel !== null) applyLevelTheme(currentActiveLevel);
+            });
+        }
+        return { applyHomeTheme, applyLevelTheme };
+    })();
+    /**
+     * =========================================================================
+     * 3. BANK PERKATAAN BAHASA MELAYU (300 LEVEL x 5 PERKATAAN = 1,500 PERKATAAN)
+     * =========================================================================
+     */
+    const WordBank = (() => {
+        const CATEGORIES = [
+            {
+                name: "HAIWAN", icon: "🐾",
+                words: [
+                    "KUCING","AYAM","IKAN","GAJAH","ARNAB","KUDA","RUSA","SINGA","HARIMAU","ZIRAFAH",
+                    "MONYET","BERUANG","BUAYA","PENYU","KETAM","UDANG","SOTONG","BURUNG","HELANG","GAGAK",
+                    "MERPATI","ANGSA","ITIK","KAMBING","LEMBU","KERBAU","UNTA","BADAK","SELADANG","KANCIL",
+                    "PELANDUK","TENGGILING","LANDAK","TUPAI","KELAWAR","KATAK","CICAK","BIAWAK","ULAR","LABAH",
+                    "SEMUT","LEBAH","KUPUKUPU","BELALANG","NYAMUK","LALAT","CACING","SIPUT","KERANG","TIRAM",
+                    "PAUS","LUMBA","JERUNG","PARI","BELUT","KELI","HARUAN","TILAPIA","SIAKAP","BAWAL",
+                    "KAKAKTUA","ENGGANG","MERAK","BANGAU","FLAMINGO","PINGUIN","BURUNGHANTU","KENARI","PIPIT","TEKUKUR",
+                    "CHIMPANZI","ORANGUTAN","GORILA","MUSANG","SERIGALA","RUBAH","DUBUK","CHEETAH","HARIMAUBINTANG","JAGUAR",
+                    "KOALA","KANGGARU","PANDA","MEMERANG","ANJINGLAUT","SINGALAUT","WALRUS","TAPIR","BABIRUSA","KIJANG"
+                ]
+            },
+            {
+                name: "BUAH-BUAHAN", icon: "🍎",
+                words: [
+                    "EPAL","OREN","PISANG","BETIK","NANAS","MANGGA","DURIAN","RAMBUTAN","LANGSAT","DUKU",
+                    "MANGGIS","CEMPEDAK","NANGKA","TEMBIKAI","MELON","ANGGUR","STRAWBERI","CERI","KIWI","PEAR",
+                    "LAICI","LONGAN","MATAKUCING","JAMBU","BELIMBING","DELIMA","KURMA","TIN","ZAITUN","KELAPA",
+                    "SALAK","SUKUN","KEDONDONG","CERMAI","ASAMJAWA","LIMAU","LEMON","BIDARA","MARKISA","NAGA",
+                    "AVOKADO","APRIKOT","PIC","PLUM","BERI","KISMIS","GAJUS","BADAM","KENARI","PISTACIO",
+                    "CIKU","PULASAN","RAMBAI","TAMPOI","TARAP","DABAI","BAMBAN","BINJAI","BACANG","KUINI",
+                    "LIMAUKASTURI","LIMAUNIPIS","LIMAUBALI","JAMBUBATU","JAMBUAIR","PISANGRAJA","PISANGEMAS","TEMBIKAISUSU","MANGGAHARUMANIS","DURIANBELANDA"
+                ]
+            },
+            {
+                name: "SAYURAN & TUMBUHAN", icon: "🥦",
+                words: [
+                    "SAWI","BAYAM","KUBIS","LOBAK","TIMUN","TERUNG","CILI","BAWANG","HALIA","KUNYIT",
+                    "SERAI","LENGKUAS","KANGKUNG","KACANG","BENDI","PETAI","JERING","LABU","PERIA","TOMATO",
+                    "KENTANG","KELEDEK","KELADI","UBIKAYU","REBUNG","TAUGE","BROKOLI","KAILAN","SELADA","DAUNSUP",
+                    "DAUNPANDAN","KESUM","KANTAN","PEGAGA","ULAMRAJA","PUKUKPAKU","CENDAWAN","JAGUNG","PADI","GANDUM",
+                    "POKOK","DAUN","AKAR","BATANG","RANTING","BUNGA","MAWAR","MELUR","ORKID","TERATAI",
+                    "RAFFLESIA","KEMBOJA","ANGGERIK","KERTAS","RAYA","MATAHARI","TULIP","LILI","DAISI","KENANGA",
+                    "BULUH","ROTAN","NIPAH","BAKAU","MERANTI","CENGAL","JATI","GETAH","SAWIT","KOKO"
+                ]
+            },
+            {
+                name: "MAKANAN & MINUMAN", icon: "🍜",
+                words: [
+                    "NASI","ROTI","MIE","BIHUN","KUETIAU","LAKSA","SOTO","RENDANG","SATAY","LEMANG",
+                    "KETUPAT","DODOL","WAJIK","BAULU","KARIPAP","APAM","ONDEONDE","SERIMUKA","KUIHLAPIS","DONAT",
+                    "KEK","BISKUT","COKLAT","AISKRIM","PUDING","AGARAGAR","BUBUR","SUP","GULAI","KARI",
+                    "SAMBAL","ACAR","KEROPOK","EMPING","LEMPENG","ROTIJALA","ROTICANAI","TOSAI","CAPATI","MURTABAK",
+                    "NASILEMAK","NASIGORENG","NASIAYAM","NASIKERABU","NASIDAGANG","MEEGORENG","CHARMIE","SUPTULANG","ASAMPEDAS","MASAKLEMAK",
+                    "AIR","SUSU","KOPI","TEH","MILO","SIRAP","JUS","BANDUNG","CENDOL","AISKACANG",
+                    "TEHTARIK","KOPIO","AIRKELAPA","AIRTEBU","AIRSOYA","AIRBARLI","AIRLIMAU","YOGURT","SMOOTHIE","KORDIAL"
+                ]
+            },
+            {
+                name: "SEKOLAH & ILMU", icon: "🎓",
+                words: [
+                    "BUKU","PENA","PENSEL","PEMADAM","PEMBARIS","KERTAS","BEG","MEJA","KERUSI","PAPAN",
+                    "KAPUR","MARKER","GUNTING","GAM","FAIL","KAMUS","ATLAS","GLOB","KOMPAS","KALKULATOR",
+                    "GURU","MURID","PELAJAR","KELAS","SEKOLAH","KANTIN","MAKMAL","DEWAN","PADANG","ASRAMA",
+                    "UJIAN","PEPERIKSAAN","MARKAH","SIJIL","IJAZAH","DIPLOMA","TUGASAN","LATIHAN","NOTA","JADUAL",
+                    "MATEMATIK","SAINS","SEJARAH","GEOGRAFI","BAHASA","SENI","MUZIK","JASMANI","AGAMA","MORAL",
+                    "PERPUSTAKAAN","PENGETUA","PENGAWAS","PERSATUAN","KOKURIKULUM","PERHIMPUNAN","BENGKEL","STUDIO","KURSUS","UNIVERSITI"
+                ]
+            },
+            {
+                name: "KENDERAAN & PENGANGKUTAN", icon: "🚗",
+                words: [
+                    "KERETA","BAS","LORI","VAN","TEKSI","MOTOSIKAL","BASIKAL","BECAK","SKUTER","TRAKTOR",
+                    "AMBULANS","BOMBA","POLIS","JENTERA","KREN","TRELER","KERETAPI","KOMUTER","MONOREL","LRT",
+                    "MRT","KAPAL","BOT","FERI","RAKIT","SAMPAN","YACHT","KAPALSELAM","KAPALTERBANG","HELIKOPTER",
+                    "ROKET","JET","BELONUDARA","GLIDER","PESAWAT","STESEN","LAPANGAN","PELABUHAN","TERMINAL","LEBUHRAYA",
+                    "JAMBATAN","TEROWONG","SIMPANG","BULATAN","LAMPUISYARAT","DERMAGA","LANDASAN","GERABAK","KOKPIT","ENJIN"
+                ]
+            },
+            {
+                name: "ALAM SEKITAR & CUACA", icon: "🌍",
+                words: [
+                    "BUMI","LANGIT","AWAN","HUJAN","PANAS","SEJUK","ANGIN","RIBUT","PETIR","KILAT",
+                    "PELANGI","EMBUN","KABUS","SALJI","AIS","MATAHARI","BULAN","BINTANG","PLANET","GALAKSI",
+                    "GUNUNG","BUKIT","LEMBAH","GUA","HUTAN","RIMBA","SUNGAI","TASIK","KOLAM","LAUT",
+                    "LAUTAN","PANTAI","PULAU","TELUK","TANJUNG","SELAT","MUARA","JERAM","AIRTERJUN","GURUN",
+                    "PADANGPASIR","KUTUB","GLASIER","GUNUNGBERAPI","GEMPA","TSUNAMI","BANJIR","KEMARAU","EKOSISTEM","BIOSFERA"
+                ]
+            },
+            {
+                name: "TEKNOLOGI & DIGITAL", icon: "💻",
+                words: [
+                    "KOMPUTER","RIBA","TELEFON","TABLET","SKRIN","PAPANKEKUNCI","TETIKUS","PENCETAK","PENGIMBAS","KAMERA",
+                    "INTERNET","RANGKAIAN","WIFI","DATA","AWAN","PERISIAN","PERKAKASAN","APLIKASI","SISTEM","PELAYAN",
+                    "KOD","ALGORITMA","PANGKALAN","KESELAMATAN","KATAKUNCI","ROBOT","AUTOMASI","SENSOR","MIKROCIP","BATERI",
+                    "PENGECAS","KABEL","BLUETOOTH","SATELIT","RADAR","LASER","DRON","REALITI","DIGITAL","ELEKTRONIK"
+                ]
+            },
+            {
+                name: "SUKAN & PERMAINAN", icon: "⚽",
+                words: [
+                    "BOLA","BOLASEPAK","BADMINTON","TENIS","HOKI","RAGBI","BOLAJARING","BOLATAMPAR","BOLAKERANJANG","GOLF",
+                    "RENANG","OLAHRAGA","LUMBA","LARI","LOMPAT","LONTAR","MEMANAH","MENEMBAK","SILAT","TAEKWONDO",
+                    "KARATE","TINJU","GIMNASTIK","BERBASIKAL","MENDAYUNG","MELAYAR","CATUR","CONGKAK","WAU","GASING",
+                    "SEPAKTAKRAW","PINGPONG","SKUASY","BOLING","SNUKER","STADIUM","GELANGGANG","PIALA","PINGAT","JUARA"
+                ]
+            },
+            {
+                name: "KOSA KATA & SAINS LANJUTAN", icon: "🔬",
+                words: [
+                    "BIJAK","RAJIN","JUJUR","IKHLAS","SABAR","BERANI","SETIA","HORMAT","SOPAN","MULIA",
+                    "HARMONI","AMAN","MAKMUR","SEJAHTERA","GEMILANG","TERBILANG","CEMERLANG","INOVASI","KREATIF","PRODUKTIF",
+                    "INTEGRITI","TOLERANSI","PATRIOTIK","PERPADUAN","KEBUDAYAAN","KESENIAN","KESUSASTERAAN","TATABAHASA","PERIBAHASA","SIMPULAN",
+                    "ATOM","MOLEKUL","ELEKTRON","PROTON","NEUTRON","GRAVITI","MAGNET","TENAGA","CAHAYA","GELOMBANG",
+                    "FOTOSINTESIS","RESPIRASI","EVOLUSI","GENETIK","KROMOSOM","ORGANISMA","MIKROORGANISMA","BAKTERIA","VIRUS","SEL",
+                    "HIPOTESIS","EKSPERIMEN","ANALISIS","KESIMPULAN","PEMERHATIAN","PEMBOLEHUBAH","SPEKTRUM","FREKUENSI","HALAJU","PECUTAN",
+                    "TERMOMETER","MIKROSKOP","TELESKOP","BAROMETER","STETOSKOP","ASTRONOMI","GEOLOGI","BIOLOGI","KIMIA","FIZIK",
+                    "KHAZANAH","PERADABAN","TRANSFORMASI","GLOBALISASI","KELESTARIAN","INFRASTRUKTUR","DEMOKRASI","PERLEMBAGAAN","KEDAULATAN","KEMERDEKAAN"
+                ]
+            }
+        ];
+        const levelsData = [];
+        function getTierConfig(levelNum) {
+            if (levelNum <= 50) return { tier: 1, name: "Beginner", minGrid: 6, maxGrid: 8, minLen: 3, maxLen: 6, dirs: 3 };
+            if (levelNum <= 100) return { tier: 2, name: "Easy", minGrid: 8, maxGrid: 9, minLen: 4, maxLen: 7, dirs: 5 };
+            if (levelNum <= 150) return { tier: 3, name: "Normal", minGrid: 9, maxGrid: 10, minLen: 5, maxLen: 8, dirs: 8 };
+            if (levelNum <= 200) return { tier: 4, name: "Advanced", minGrid: 10, maxGrid: 12, minLen: 5, maxLen: 10, dirs: 8 };
+            if (levelNum <= 250) return { tier: 5, name: "Hard", minGrid: 12, maxGrid: 13, minLen: 6, maxLen: 12, dirs: 8 };
+            return { tier: 6, name: "Expert", minGrid: 13, maxGrid: 15, minLen: 7, maxLen: 14, dirs: 8 };
+        }
+        const cleanedCategories = CATEGORIES.map(cat => ({
+            name: cat.name,
+            icon: cat.icon,
+            words: [...new Set(cat.words.map(w => w.toUpperCase().replace(/[^A-Z]/g, '')))]
+        }));
+        for (let lvl = 1; lvl <= 300; lvl++) {
+            const cfg = getTierConfig(lvl);
+            let catIndex = (lvl - 1) % cleanedCategories.length;
+            if (lvl > 200 && lvl % 2 === 0) catIndex = cleanedCategories.length - 1;
+            const cat = cleanedCategories[catIndex];
+            let eligible = cat.words.filter(w => w.length >= cfg.minLen && w.length <= cfg.maxLen);
+            if (eligible.length < 5) eligible = cat.words.filter(w => w.length <= cfg.maxGrid);
+            const chosen = [];
+            const startOffset = (lvl * 3) % eligible.length;
+            for (let i = 0; i < eligible.length && chosen.length < 5; i++) {
+                const candidate = eligible[(startOffset + i) % eligible.length];
+                if (!chosen.includes(candidate)) chosen.push(candidate);
+            }
+            if (chosen.length < 5) {
+                for (let c = 0; c < cleanedCategories.length && chosen.length < 5; c++) {
+                    for (const w of cleanedCategories[c].words) {
+                        if (w.length >= cfg.minLen && w.length <= cfg.maxGrid && !chosen.includes(w)) {
+                            chosen.push(w);
+                            if (chosen.length === 5) break;
+                        }
+                    }
+                }
+            }
+            const longestWord = Math.max(...chosen.map(w => w.length));
+            const progressInTier = ((lvl - 1) % 50) / 49;
+            const targetGrid = Math.round(cfg.minGrid + progressInTier * (cfg.maxGrid - cfg.minGrid));
+            const gridSize = Math.max(cfg.minGrid, Math.min(cfg.maxGrid, Math.max(targetGrid, longestWord)));
+            levelsData.push({
+                level: lvl,
+                tier: cfg.tier,
+                tierName: cfg.name,
+                theme: cat.name,
+                icon: cat.icon,
+                gridSize,
+                allowedDirs: cfg.dirs,
+                words: chosen
+            });
+        }
+        return {
+            getLevel: (levelNumber) => levelsData[Math.max(0, Math.min(299, levelNumber - 1))],
+            getTierConfig
+        };
+    })();
+    /**
+     * =========================================================================
+     * 4. PENJANA PUZZLE RAWAK DENGAN BACKTRACKING
+     * =========================================================================
+     */
+    const PuzzleGenerator = (() => {
+        const ALL_DIRECTIONS = [
+            [0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [1, -1], [-1, 1], [-1, -1]
+        ];
+        const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function canPlace(grid, word, r, c, dr, dc) {
+            const size = grid.length;
+            const endR = r + dr * (word.length - 1);
+            const endC = c + dc * (word.length - 1);
+            if (endR < 0 || endR >= size || endC < 0 || endC >= size) return false;
+            for (let i = 0; i < word.length; i++) {
+                const nr = r + dr * i;
+                const nc = c + dc * i;
+                if (grid[nr][nc] !== '' && grid[nr][nc] !== word[i]) return false;
+            }
+            return true;
+        }
+        function placeWordsBacktrack(grid, words, index, allowedDirs, placements) {
+            if (index >= words.length) return true;
+            const word = words[index];
+            const size = grid.length;
+            const dirs = shuffle(ALL_DIRECTIONS.slice(0, allowedDirs));
+            const coords = [];
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) coords.push([r, c]);
+            }
+            for (const [r, c] of shuffle(coords)) {
+                for (const [dr, dc] of dirs) {
+                    if (canPlace(grid, word, r, c, dr, dc)) {
+                        const changed = [];
+                        for (let i = 0; i < word.length; i++) {
+                            const nr = r + dr * i;
+                            const nc = c + dc * i;
+                            if (grid[nr][nc] === '') {
+                                grid[nr][nc] = word[i];
+                                changed.push([nr, nc]);
+                            }
+                        }
+                        placements.push({
+                            word,
+                            start: { r, c },
+                            end: { r: r + dr * (word.length - 1), c: c + dc * (word.length - 1) },
+                            dir: [dr, dc]
+                        });
+                        if (placeWordsBacktrack(grid, words, index + 1, allowedDirs, placements)) return true;
+                        placements.pop();
+                        for (const [ur, uc] of changed) grid[ur][uc] = '';
+                    }
+                }
+            }
+            return false;
+        }
+        function generate(levelConfig, previousSignature = '') {
+            const size = levelConfig.gridSize;
+            const sortedWords = [...levelConfig.words].sort((a, b) => b.length - a.length);
+            for (let attempt = 0; attempt < 25; attempt++) {
+                const grid = Array.from({ length: size }, () => Array(size).fill(''));
+                const placements = [];
+                if (!placeWordsBacktrack(grid, sortedWords, 0, levelConfig.allowedDirs, placements)) continue;
+                const signature = placements.map(p => `${p.word}:${p.start.r},${p.start.c}`).join('|');
+                if (signature === previousSignature && attempt < 15) continue;
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (grid[r][c] === '') grid[r][c] = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+                    }
+                }
+                return { grid, placements, signature };
+            }
+            const fallbackGrid = Array.from({ length: size }, () => Array(size).fill(''));
+            const fallbackPlacements = [];
+            placeWordsBacktrack(fallbackGrid, sortedWords, 0, 8, fallbackPlacements);
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (fallbackGrid[r][c] === '') fallbackGrid[r][c] = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+                }
+            }
+            return {
+                grid: fallbackGrid,
+                placements: fallbackPlacements,
+                signature: fallbackPlacements.map(p => `${p.word}:${p.start.r},${p.start.c}`).join('|')
+            };
+        }
+        return { generate };
+    })();
+    /**
+     * =========================================================================
+     * 5. PENGURUS SIMPANAN & PROFIL PEMAIN (LOCALSTORAGE)
+     * =========================================================================
+     */
+    const StorageManager = (() => {
+        const STORAGE_KEY = 'wordhunt_bm_v6';
+        const defaultUnlocked = [
+            'skin_fair', 'skin_peach', 'skin_warm',
+            'hair_default', 'hc_black', 'hc_brown',
+            'eyes_normal', 'ec_blue', 'ec_brown',
+            'mouth_smile',
+            'outfit_casual', 'oc_blue',
+            'shoes_sneakers', 'head_none', 'gear_none', 'back_none',
+            'face_none', 'face_blush', 'aura_none', 'bg_plain'
+        ];
+        // 3. NAMA TANPA PERKATAAN ANIME
+        const defaultPlayer = (id, name, gender = 'girl') => ({
+            id,
+            name,
+            gender,
+            coins: 150,
+            xp: 0,
+            currentLevel: 1,
+            completedLevels: {},
+            unlockedItems: [...defaultUnlocked],
+            equipped: {
+                ...AvatarRenderer.DEFAULTS,
+                hair: gender === 'girl' ? 'hair_long' : 'hair_default',
+                hairColor: gender === 'girl' ? 'hc_brown' : 'hc_black',
+                headwear: gender === 'girl' ? 'head_bow' : 'head_none'
+            }
+        });
+        let state = {
+            isPremium: false,
+            soundEnabled: true,
+            shopeeLinkIndex: 0,
+            activePlayerId: 'player_1',
+            players: [
+                defaultPlayer('player_1', 'Aina', 'girl')
+            ]
+        };
+        function load() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.players) && parsed.players.length > 0) {
+                        state = { ...state, ...parsed };
+                        state.players.forEach(p => {
+                            p.equipped = { ...AvatarRenderer.DEFAULTS, ...(p.equipped || {}) };
+                            p.unlockedItems = Array.from(new Set([...defaultUnlocked, ...(p.unlockedItems || [])]));
+                        });
+                    }
+                }
+            } catch (e) {
+                console.warn("Gagal memuatkan simpanan:", e);
+            }
+        }
+        function save() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Gagal menyimpan:", e);
+            }
+        }
+        load();
+        return {
+            getState: () => state,
+            getActivePlayer: () => state.players.find(p => p.id === state.activePlayerId) || state.players[0],
+            save,
+            defaultPlayer
+        };
+    })();
+    /**
+     * =========================================================================
+     * 6. PENGURUS PROFIL AVATAR
+     * =========================================================================
+     */
+    const ProfileManager = (() => {
+        function switchPlayer(playerId) {
+            const st = StorageManager.getState();
+            if (st.players.some(p => p.id === playerId)) {
+                st.activePlayerId = playerId;
+                StorageManager.save();
+                UI.refreshAll();
+                UI.toast(`Bertukar ke avatar ${StorageManager.getActivePlayer().name}`);
+            }
+        }
+        function addNewPlayer(nameInputId = 'new-player-name', genderSelectId = 'new-player-gender') {
+            const st = StorageManager.getState();
+            if (st.players.length >= 5) {
+                UI.toast("Maksimum 5 profil avatar dibenarkan.");
+                return false;
+            }
+            const nameInput = document.getElementById(nameInputId);
+            const genderSelect = document.getElementById(genderSelectId);
+            const cleanName = (nameInput?.value || '').trim() || `Pemain ${st.players.length + 1}`;
+            const genderVal = genderSelect?.value || 'girl';
+            const newId = 'player_' + Date.now();
+            st.players.push(StorageManager.defaultPlayer(newId, cleanName, genderVal));
+            st.activePlayerId = newId;
+            if (nameInput) nameInput.value = '';
+            StorageManager.save();
+            UI.refreshAll();
+            UI.toast(`Avatar "${cleanName}" berjaya dicipta!`);
+            return true;
+        }
+        function addNewPlayerFromHome() {
+            if (addNewPlayer('quick-player-name', 'quick-player-gender')) {
+                UI.closeQuickAddModal();
+                UI.openAvatarStudio();
+            }
+        }
+        function deletePlayer(playerId) {
+            const st = StorageManager.getState();
+            if (st.players.length <= 1) {
+                UI.toast("Sekurang-kurangnya 1 profil avatar mesti dikekalkan.");
+                return;
+            }
+            const target = st.players.find(p => p.id === playerId);
+            st.players = st.players.filter(p => p.id !== playerId);
+            if (st.activePlayerId === playerId) {
+                st.activePlayerId = st.players[0].id;
+            }
+            StorageManager.save();
+            UI.refreshAll();
+            UI.toast(`Avatar "${target?.name || ''}" telah dipadam.`);
+        }
+        function deleteActivePlayerFromHome() {
+            const active = StorageManager.getActivePlayer();
+            deletePlayer(active.id);
+        }
+        function renameActivePlayer(newName) {
+            const player = StorageManager.getActivePlayer();
+            const trimmed = (newName || '').trim();
+            if (trimmed) {
+                player.name = trimmed;
+                StorageManager.save();
+                UI.refreshAll();
+            }
+        }
+        function setGender(gender) {
+            const player = StorageManager.getActivePlayer();
+            player.gender = gender;
+            if (gender === 'girl' && player.equipped.hair === 'hair_default') {
+                player.equipped.hair = 'hair_long';
+                player.equipped.headwear = 'head_bow';
+            } else if (gender === 'boy' && player.equipped.hair === 'hair_long') {
+                player.equipped.hair = 'hair_spiky';
+                player.equipped.headwear = 'head_none';
+            }
+            StorageManager.save();
+            UI.refreshAll();
+        }
+        function buyOrEquipItem(category, itemId, cost) {
+            const player = StorageManager.getActivePlayer();
+            if (player.unlockedItems.includes(itemId) || cost === 0) {
+                if (!player.unlockedItems.includes(itemId)) player.unlockedItems.push(itemId);
+                player.equipped[category] = itemId;
+                StorageManager.save();
+                UI.refreshAll();
+                AudioFX.playSelect(4);
+                return;
+            }
+            if (player.coins < cost) {
+                UI.toast("Syiling tidak mencukupi! Main level untuk kumpul syiling.");
+                AudioFX.playWrong();
+                return;
+            }
+            player.coins -= cost;
+            player.unlockedItems.push(itemId);
+            player.equipped[category] = itemId;
+            StorageManager.save();
+            UI.refreshAll();
+            AudioFX.playWordFound();
+            UI.toast("Gaya baharu berjaya dipakai!");
+        }
+        return {
+            switchPlayer,
+            addNewPlayer,
+            addNewPlayerFromHome,
+            deletePlayer,
+            deleteActivePlayerFromHome,
+            renameActivePlayer,
+            setGender,
+            buyOrEquipItem
+        };
+    })();
+    /**
+     * =========================================================================
+     * 7. PENGURUS AFFILIATE SHOPEE (ROTATION 5 LINK SELEPAS SETIAP 3 LEVEL)
+     * =========================================================================
+     */
+    const AffiliateManager = (() => {
+        const SHOPEE_LINKS = [
+            "https://s.shopee.com.my/40h9fmmkXt",
+            "https://s.shopee.com.my/2gBBmCAnIq",
+            "https://s.shopee.com.my/8pn7IQ4bKY",
+            "https://s.shopee.com.my/7VHm4fsQiu",
+            "https://s.shopee.com.my/6L4rQWvUeA"
+        ];
+        function shouldTriggerAfterLevel(completedLevelNum) {
+            const st = StorageManager.getState();
+            if (st.isPremium) return false;
+            return completedLevelNum % 3 === 0;
+        }
+        function openShopeeDirect() {
+            const st = StorageManager.getState();
+            const currentIdx = (st.shopeeLinkIndex || 0) % SHOPEE_LINKS.length;
+            const targetUrl = SHOPEE_LINKS[currentIdx];
+            // Gilirkan ke link seterusnya untuk pusingan selepas 3 level akan datang
+            st.shopeeLinkIndex = (currentIdx + 1) % SHOPEE_LINKS.length;
+            StorageManager.save();
+            const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            if (!win) {
+                const a = document.createElement('a');
+                a.href = targetUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+        }
+        return { shouldTriggerAfterLevel, openShopeeDirect };
+    })();
+    const PremiumManager = (() => {
+        function toggleDemoPremium() {
+            const st = StorageManager.getState();
+            st.isPremium = !st.isPremium;
+            if (st.isPremium) {
+                const player = StorageManager.getActivePlayer();
+                player.coins += 500;
+                UI.toast("Premium Demo Aktif! Iklan dibuang & +500 Syiling diberi.");
+            } else {
+                UI.toast("Mod Percuma diaktifkan semula.");
+            }
+            StorageManager.save();
+            UI.refreshAll();
+        }
+        return { toggleDemoPremium };
+    })();
+    /**
+     * =========================================================================
+     * 8. SISTEM BUNYI WEB AUDIO API
+     * =========================================================================
+     */
+    const AudioFX = (() => {
+        let ctx = null;
+        function ensureContext() {
+            if (!ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) ctx = new AudioCtx();
+            }
+            if (ctx && ctx.state === 'suspended') ctx.resume();
+        }
+        function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.14) {
+            if (!StorageManager.getState().soundEnabled) return;
+            try {
+                ensureContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+        function playSelect(step = 0) {
+            const scale = [330, 370, 415, 440, 494, 554, 622, 659];
+            playTone(scale[step % scale.length], 'triangle', 0.08, 0.1);
+        }
+        function playWordFound() {
+            playTone(523.25, 'sine', 0.14, 0.16);
+            setTimeout(() => playTone(659.25, 'sine', 0.14, 0.16), 80);
+            setTimeout(() => playTone(783.99, 'sine', 0.22, 0.18), 160);
+        }
+        function playWrong() { playTone(210, 'sawtooth', 0.16, 0.1); }
+        function playWin() {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+                setTimeout(() => playTone(f, 'triangle', 0.24, 0.18), idx * 110);
+            });
+        }
+        function playTimeout() {
+            [330, 293.66, 261.63, 220].forEach((f, idx) => {
+                setTimeout(() => playTone(f, 'sawtooth', 0.22, 0.14), idx * 140);
+            });
+        }
+        function toggleSound() {
+            const st = StorageManager.getState();
+            st.soundEnabled = !st.soundEnabled;
+            StorageManager.save();
+            UI.refreshAll();
+        }
+        return { playSelect, playWordFound, playWrong, playWin, playTimeout, toggleSound };
+    })();
+    /**
+     * =========================================================================
+     * 9. ENJIN UTAMA PERMAINAN WORD SEARCH
+     * =========================================================================
+     */
+    const GameEngine = (() => {
+        const LEVEL_DURATION_SECONDS = 90;
+        const CAPSULE_COLORS = [
+            'rgba(244, 63, 94, 0.65)',
+            'rgba(14, 165, 233, 0.65)',
+            'rgba(16, 185, 129, 0.65)',
+            'rgba(168, 85, 247, 0.65)',
+            'rgba(245, 158, 11, 0.68)'
+        ];
+        let activeLevel = null;
+        let puzzleData = null;
+        let foundWords = new Set();
+        let foundCapsules = [];
+        let lastSignature = '';
+        let timeLeft = LEVEL_DURATION_SECONDS;
+        let timerInterval = null;
+        let isPaused = false;
+        let isGameOver = false;
+        let returnToGameFromPremium = false;
+        let isDragging = false;
+        let startCell = null;
+        let currentSelection = [];
+        let moodTimeout = null;
+        function setAvatarMood(mood, labelText, animClass = '') {
+            const stage = document.getElementById('game-avatar-stage');
+            const label = document.getElementById('game-avatar-mood-text');
+            if (!stage || !label) return;
+            const player = StorageManager.getActivePlayer();
+            stage.innerHTML = AvatarRenderer.renderSVG(player, mood);
+            label.textContent = labelText;
+            stage.classList.remove('anim-happy', 'anim-wrong', 'anim-panic');
+            if (animClass) {
+                void stage.offsetWidth;
+                stage.classList.add(animClass);
+            }
+            if (moodTimeout) clearTimeout(moodTimeout);
+            if (mood === 'happy' || mood === 'wrong') {
+                moodTimeout = setTimeout(() => {
+                    if (!isGameOver) {
+                        const baseMood = timeLeft <= 20 ? 'panic' : 'neutral';
+                        const baseText = timeLeft <= 20 ? 'Cepat!' : 'Fokus!';
+                        const baseAnim = timeLeft <= 20 ? 'anim-panic' : '';
+                        stage.innerHTML = AvatarRenderer.renderSVG(player, baseMood);
+                        label.textContent = baseText;
+                        stage.classList.remove('anim-happy', 'anim-wrong', 'anim-panic');
+                        if (baseAnim) stage.classList.add(baseAnim);
+                    }
+                }, 1300);
+            }
+        }
+        function startCurrentLevel() {
+            const player = StorageManager.getActivePlayer();
+            startLevel(player.currentLevel || 1);
+        }
+        function startLevel(levelNum) {
+            activeLevel = WordBank.getLevel(levelNum);
+            puzzleData = PuzzleGenerator.generate(activeLevel, lastSignature);
+            lastSignature = puzzleData.signature;
+            foundWords = new Set();
+            foundCapsules = [];
+            timeLeft = LEVEL_DURATION_SECONDS;
+            isPaused = false;
+            isGameOver = false;
+            isDragging = false;
+            startCell = null;
+            currentSelection = [];
+            document.getElementById('modal-pause').classList.add('hidden');
+            document.getElementById('modal-timeout').classList.add('hidden');
+            document.getElementById('modal-win').classList.add('hidden');
+            ThemeManager.applyLevelTheme(activeLevel.level);
+            UI.showScreen('screen-game');
+            UI.updateNoAdsVisibility();
+            const player = StorageManager.getActivePlayer();
+            document.getElementById('game-level-num').textContent = activeLevel.level;
+            document.getElementById('game-theme-icon').textContent = activeLevel.icon;
+            document.getElementById('game-theme-title').textContent = `${activeLevel.theme} • ${activeLevel.tierName}`;
+            document.getElementById('game-coins-display').textContent = player.coins;
+            document.getElementById('game-avatar-name').textContent = player.name;
+            setAvatarMood('neutral', 'Jom Cari!', '');
+            renderWordList();
+            renderGrid();
+            startTimer();
+        }
+        function restartLevel() {
+            if (!activeLevel) return;
+            startLevel(activeLevel.level);
+            UI.toast("Grid baharu dijana dengan kedudukan perkataan berbeza!");
+        }
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                if (isPaused || isGameOver) return;
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft === 20) setAvatarMood('panic', 'Masa Sikit!', 'anim-panic');
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateTimerUI();
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+        function updateTimerUI() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            const el = document.getElementById('game-timer');
+            el.textContent = `${mins}:${secs}`;
+            el.className = timeLeft <= 20
+                ? "font-display font-bold text-base sm:text-lg tracking-wider text-rose-400 animate-pulse"
+                : "font-display font-bold text-base sm:text-lg tracking-wider text-emerald-300";
+        }
+        function pauseGame() {
+            if (isGameOver) return;
+            isPaused = true;
+            document.getElementById('modal-pause').classList.remove('hidden');
+        }
+        function resumeGame() {
+            isPaused = false;
+            document.getElementById('modal-pause').classList.add('hidden');
+        }
+        function quitToMenu() {
+            if (timerInterval) clearInterval(timerInterval);
+            isPaused = false;
+            isGameOver = true;
+            document.getElementById('modal-pause').classList.add('hidden');
+            document.getElementById('modal-timeout').classList.add('hidden');
+            document.getElementById('modal-win').classList.add('hidden');
+            ThemeManager.applyHomeTheme();
+            UI.showScreen('screen-home');
+        }
+        function openNoAdsFromGame() {
+            isPaused = true;
+            returnToGameFromPremium = true;
+            UI.showScreen('screen-premium');
+        }
+        function handleTimeout() {
+            isGameOver = true;
+            if (timerInterval) clearInterval(timerInterval);
+            AudioFX.playTimeout();
+            setAvatarMood('timeout', 'Masa Tamat!', 'anim-wrong');
+            document.getElementById('modal-timeout').classList.remove('hidden');
+        }
+        function renderWordList() {
+            const listEl = document.getElementById('game-word-list');
+            document.getElementById('game-word-progress').textContent = `${foundWords.size}/5`;
+            listEl.innerHTML = activeLevel.words.map(word => {
+                const isFound = foundWords.has(word);
+                return `
+                    <span class="px-2.5 py-1 rounded-xl transition-all ${
+                        isFound
+                        ? 'bg-emerald-500 border border-emerald-600 text-white line-through opacity-90 scale-95 shadow-sm'
+                        : 'clue-pill'
+                    }">${word}</span>
+                `;
+            }).join('');
+        }
+        function fitBoardSize() {
+            const area = document.getElementById('grid-area-wrapper');
+            const board = document.getElementById('grid-board');
+            if (!area || !board) return;
+            const rect = area.getBoundingClientRect();
+            const availW = Math.floor(rect.width);
+            const availH = Math.floor(rect.height);
+            if (availW > 120 && availH > 120) {
+                board.style.width = `${availW}px`;
+                board.style.height = `${availH}px`;
+            }
+        }
+        function renderGrid() {
+            const container = document.getElementById('grid-cells-container');
+            const size = activeLevel.gridSize;
+            container.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+            container.style.gridTemplateRows = `repeat(${size}, minmax(0, 1fr))`;
+            const fontClass = size <= 8 ? 'text-2xl sm:text-3xl'
+                            : size <= 10 ? 'text-lg sm:text-xl'
+                            : size <= 12 ? 'text-base sm:text-lg'
+                            : 'text-sm sm:text-base';
+            let html = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    html += `<div class="letter-cell ${fontClass}" data-r="${r}" data-c="${c}">${puzzleData.grid[r][c]}</div>`;
+                }
+            }
+            container.innerHTML = html;
+            requestAnimationFrame(() => {
+                fitBoardSize();
+                redrawSVGOverlay();
+            });
+        }
+        function setupGridPointerEvents() {
+            const board = document.getElementById('grid-board');
+            board.addEventListener('pointerdown', (e) => {
+                if (isPaused || isGameOver || !activeLevel) return;
+                const cell = getCellFromPoint(e.clientX, e.clientY);
+                if (!cell) return;
+                board.setPointerCapture(e.pointerId);
+                isDragging = true;
+                startCell = cell;
+                currentSelection = [cell];
+                AudioFX.playSelect(0);
+                updateSelectionVisuals();
+            });
+            board.addEventListener('pointermove', (e) => {
+                if (!isDragging || isPaused || isGameOver) return;
+                const targetCell = getCellFromPoint(e.clientX, e.clientY);
+                if (!targetCell || !startCell) return;
+                const line = computeStraightLine(startCell, targetCell);
+                if (line.length > 0 && line.length !== currentSelection.length) {
+                    AudioFX.playSelect(line.length);
+                }
+                currentSelection = line;
+                updateSelectionVisuals();
+            });
+            const finishDrag = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                validateSelection();
+                currentSelection = [];
+                startCell = null;
+                updateSelectionVisuals();
+            };
+            board.addEventListener('pointerup', finishDrag);
+            board.addEventListener('pointercancel', finishDrag);
+            window.addEventListener('resize', () => {
+                if (activeLevel && !document.getElementById('screen-game').classList.contains('hidden')) {
+                    fitBoardSize();
+                    redrawSVGOverlay();
+                }
+            });
+        }
+        function getCellFromPoint(clientX, clientY) {
+            const container = document.getElementById('grid-cells-container');
+            const rect = container.getBoundingClientRect();
+            const size = activeLevel.gridSize;
+            const relX = clientX - rect.left;
+            const relY = clientY - rect.top;
+            if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) return null;
+            const c = Math.floor((relX / rect.width) * size);
+            const r = Math.floor((relY / rect.height) * size);
+            if (r < 0 || r >= size || c < 0 || c >= size) return null;
+            return { r, c };
+        }
+        function computeStraightLine(start, end) {
+            const dr = end.r - start.r;
+            const dc = end.c - start.c;
+            if (dr === 0 && dc === 0) return [start];
+            const absR = Math.abs(dr);
+            const absC = Math.abs(dc);
+            if (dr === 0 || dc === 0 || absR === absC) {
+                const steps = Math.max(absR, absC);
+                const stepR = dr === 0 ? 0 : dr / absR;
+                const stepC = dc === 0 ? 0 : dc / absC;
+                const cells = [];
+                for (let i = 0; i <= steps; i++) {
+                    cells.push({ r: start.r + stepR * i, c: start.c + stepC * i });
+                }
+                return cells;
+            }
+            return [start];
+        }
+        function updateSelectionVisuals() {
+            const cells = document.querySelectorAll('#grid-cells-container .letter-cell');
+            const selectedKeys = new Set(currentSelection.map(p => `${p.r},${p.c}`));
+            cells.forEach(el => {
+                const key = `${el.dataset.r},${el.dataset.c}`;
+                el.classList.toggle('active-drag', selectedKeys.has(key));
+            });
+            redrawSVGOverlay();
+        }
+        function redrawSVGOverlay() {
+            const svg = document.getElementById('grid-svg-layer');
+            const container = document.getElementById('grid-cells-container');
+            if (!svg || !container || !activeLevel) return;
+            const rect = container.getBoundingClientRect();
+            const boardRect = document.getElementById('grid-board').getBoundingClientRect();
+            if (rect.width === 0) return;
+            const offsetX = rect.left - boardRect.left;
+            const offsetY = rect.top - boardRect.top;
+            const size = activeLevel.gridSize;
+            const cellW = rect.width / size;
+            const cellH = rect.height / size;
+            const strokeW = Math.max(16, Math.min(cellW, cellH) * 0.78);
+            let linesHTML = '';
+            for (const cap of foundCapsules) {
+                const x1 = offsetX + (cap.start.c + 0.5) * cellW;
+                const y1 = offsetY + (cap.start.r + 0.5) * cellH;
+                const x2 = offsetX + (cap.end.c + 0.5) * cellW;
+                const y2 = offsetY + (cap.end.r + 0.5) * cellH;
+                linesHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cap.color}" stroke-width="${strokeW}" stroke-linecap="round" />`;
+            }
+            if (currentSelection.length > 0) {
+                const first = currentSelection[0];
+                const last = currentSelection[currentSelection.length - 1];
+                const x1 = offsetX + (first.c + 0.5) * cellW;
+                const y1 = offsetY + (first.r + 0.5) * cellH;
+                const x2 = offsetX + (last.c + 0.5) * cellW;
+                const y2 = offsetY + (last.r + 0.5) * cellH;
+                linesHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(99, 102, 241, 0.82)" stroke-width="${strokeW}" stroke-linecap="round" />`;
+            }
+            svg.innerHTML = linesHTML;
+        }
+        function validateSelection() {
+            if (currentSelection.length < 2) return;
+            const formedWord = currentSelection.map(p => puzzleData.grid[p.r][p.c]).join('');
+            const reversedWord = formedWord.split('').reverse().join('');
+            let matchedWord = null;
+            if (activeLevel.words.includes(formedWord) && !foundWords.has(formedWord)) {
+                matchedWord = formedWord;
+            } else if (activeLevel.words.includes(reversedWord) && !foundWords.has(reversedWord)) {
+                matchedWord = reversedWord;
+            }
+            if (matchedWord) {
+                foundWords.add(matchedWord);
+                const color = CAPSULE_COLORS[(foundWords.size - 1) % CAPSULE_COLORS.length];
+                foundCapsules.push({
+                    word: matchedWord,
+                    start: currentSelection[0],
+                    end: currentSelection[currentSelection.length - 1],
+                    color
+                });
+                AudioFX.playWordFound();
+                setAvatarMood('happy', 'Hebat!', 'anim-happy');
+                showAmazingToast(matchedWord);
+                renderWordList();
+                redrawSVGOverlay();
+                if (foundWords.size === 5) setTimeout(handleLevelWin, 550);
+            } else {
+                AudioFX.playWrong();
+                setAvatarMood('wrong', 'Cuba Lagi!', 'anim-wrong');
+            }
+        }
+        function showAmazingToast(word) {
+            const container = document.getElementById('amazing-toast-container');
+            const badges = ["HEBAT!", "PINTAR!", "MANTAP!", "TEPAT!", "SYABAS!"];
+            const label = badges[foundWords.size % badges.length];
+            const div = document.createElement('div');
+            div.className = "amazing-toast fixed top-1/2 left-1/2 bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-white font-display font-bold text-xl px-6 py-2 rounded-full shadow-2xl border-2 border-white";
+            div.textContent = `${label} (${word})`;
+            container.appendChild(div);
+            setTimeout(() => div.remove(), 1000);
+        }
+        function useHint() {
+            if (isPaused || isGameOver) return;
+            const cost = 20;
+            const player = StorageManager.getActivePlayer();
+            if (player.coins < cost) {
+                UI.toast("Syiling tidak mencukupi untuk Hint (Perlukan 20 🪙).");
+                AudioFX.playWrong();
+                return;
+            }
+            const remaining = activeLevel.words.filter(w => !foundWords.has(w));
+            if (remaining.length === 0) return;
+            const targetWord = remaining[0];
+            const placement = puzzleData.placements.find(p => p.word === targetWord);
+            if (!placement) return;
+            player.coins -= cost;
+            StorageManager.save();
+            document.getElementById('game-coins-display').textContent = player.coins;
+            const cellEl = document.querySelector(`#grid-cells-container .letter-cell[data-r="${placement.start.r}"][data-c="${placement.start.c}"]`);
+            if (cellEl) {
+                cellEl.classList.add('hint-pulse');
+                setTimeout(() => cellEl.classList.remove('hint-pulse'), 3200);
+            }
+            setAvatarMood('happy', 'Itu Dia!', 'anim-happy');
+            AudioFX.playSelect(5);
+            UI.toast(`Petunjuk: Huruf pertama bagi "${targetWord}" berkelip!`);
+        }
+        function handleLevelWin() {
+            isGameOver = true;
+            if (timerInterval) clearInterval(timerInterval);
+            AudioFX.playWin();
+            const timeUsed = LEVEL_DURATION_SECONDS - timeLeft;
+            const stars = timeUsed <= 35 ? 3 : timeUsed <= 65 ? 2 : 1;
+            const coinsEarned = stars * 15 + 10;
+            const xpEarned = stars * 50 + activeLevel.level * 5;
+            const player = StorageManager.getActivePlayer();
+            const prevStars = player.completedLevels[activeLevel.level] || 0;
+            if (stars > prevStars) player.completedLevels[activeLevel.level] = stars;
+            player.coins += coinsEarned;
+            player.xp += xpEarned;
+            if (activeLevel.level < 300) player.currentLevel = activeLevel.level + 1;
+            StorageManager.save();
+            document.getElementById('win-avatar-celebrate').innerHTML = AvatarRenderer.renderSVG(player, 'win');
+            document.getElementById('win-level-num').textContent = activeLevel.level;
+            document.getElementById('win-stars-row').innerHTML = [1, 2, 3].map(i =>
+                `<span class="${i <= stars ? 'scale-110' : 'opacity-25 grayscale'}">⭐</span>`
+            ).join('');
+            const m = String(Math.floor(timeUsed / 60)).padStart(2, '0');
+            const s = String(timeUsed % 60).padStart(2, '0');
+            document.getElementById('win-time-used').textContent = `${m}:${s}`;
+            document.getElementById('win-coins-earned').textContent = `+${coinsEarned} 🪙`;
+            document.getElementById('win-xp-earned').textContent = `+${xpEarned} XP`;
+            document.getElementById('modal-win').classList.remove('hidden');
+        }
+        function handleNextLevelAction() {
+            const finishedLevelNum = activeLevel.level;
+            document.getElementById('modal-win').classList.add('hidden');
+            if (AffiliateManager.shouldTriggerAfterLevel(finishedLevelNum)) {
+                AffiliateManager.openShopeeDirect();
+            }
+            const nextLvl = finishedLevelNum < 300 ? finishedLevelNum + 1 : 1;
+            startLevel(nextLvl);
+        }
+        function checkReturnFromPremium() {
+            if (returnToGameFromPremium) {
+                returnToGameFromPremium = false;
+                isPaused = false;
+                UI.showScreen('screen-game');
+                return true;
+            }
+            return false;
+        }
+        return {
+            startCurrentLevel,
+            startLevel,
+            restartLevel,
+            pauseGame,
+            resumeGame,
+            quitToMenu,
+            openNoAdsFromGame,
+            useHint,
+            handleNextLevelAction,
+            setupGridPointerEvents,
+            checkReturnFromPremium
+        };
+    })();
+    /**
+     * =========================================================================
+     * 10. PENGURUS ANTARAMUKA (UI) & STUDIO 15 KATEGORI AVATAR
+     * =========================================================================
+     */
+    const UI = (() => {
+        const SCREENS = [
+            'screen-home', 'screen-levels', 'screen-game',
+            'screen-avatar', 'screen-settings', 'screen-progress', 'screen-premium'
+        ];
+        const STUDIO_CATEGORIES = [
+            { key: 'hair', label: '💇 Rambut' },
+            { key: 'hairColor', label: '🎨 Warna Rambut' },
+            { key: 'eyes', label: '👀 Gaya Mata' },
+            { key: 'eyeColor', label: '🔮 Warna Mata' },
+            { key: 'mouthStyle', label: '👄 Gaya Mulut' },
+            { key: 'skin', label: '✨ Warna Kulit' },
+            { key: 'outfit', label: '👘 Baju' },
+            { key: 'outfitColor', label: '🌈 Warna Baju' },
+            { key: 'shoes', label: '👟 Kasut' },
+            { key: 'headwear', label: '👑 Topi & Hijab' },
+            { key: 'faceAccessory', label: '😊 Hiasan Muka' },
+            { key: 'backAccessory', label: '🪽 Sayap & Beg' },
+            { key: 'accessory', label: '🪄 Peralatan' },
+            { key: 'aura', label: '⚡ Aura' },
+            { key: 'background', label: '🖼️ Latar Avatar' }
+        ];
+        let selectedTier = 1;
+        let selectedStudioCat = 'hair';
+        let studioPreviewMood = 'neutral';
+        let toastTimer = null;
+        function showScreen(screenId) {
+            SCREENS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', id !== screenId);
+            });
+            if (screenId === 'screen-home') ThemeManager.applyHomeTheme();
+            refreshAll();
+        }
+        function toast(msg) {
+            const el = document.getElementById('global-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+        function updateNoAdsVisibility() {
+            const isPrem = StorageManager.getState().isPremium;
+            ['home-noads-btn', 'levels-noads-btn', 'game-noads-btn', 'studio-noads-btn', 'settings-noads-btn', 'progress-noads-btn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.classList.toggle('hidden', isPrem);
+            });
+        }
+        function renderHome() {
+            const st = StorageManager.getState();
+            const player = StorageManager.getActivePlayer();
+            const totalStars = Object.values(player.completedLevels || {}).reduce((a, b) => a + b, 0);
+            document.getElementById('home-player-name').textContent = player.name;
+            document.getElementById('home-coins').textContent = player.coins;
+            document.getElementById('home-stars').textContent = totalStars;
+            document.getElementById('home-next-lvl').textContent = player.currentLevel || 1;
+            document.getElementById('home-lvl-badge').textContent = player.currentLevel || 1;
+            document.getElementById('home-hero-avatar').innerHTML = AvatarRenderer.renderSVG(player, 'happy');
+            const switcher = document.getElementById('home-avatar-switcher');
+            if (switcher) {
+                switcher.innerHTML = st.players.map(p => {
+                    const isActive = p.id === player.id;
+                    return `
+                        <button onclick="ProfileManager.switchPlayer('${p.id}')" class="flex items-center gap-1.5 px-2 py-1 rounded-xl border transition shrink-0 ${
+                            isActive
+                            ? 'bg-amber-400/35 border-amber-300 text-white shadow'
+                            : 'bg-white/15 border-white/20 text-white/85 hover:bg-white/25'
+                        }">
+                            <div class="avatar-safe-box w-6 h-7 rounded-md p-0.5 shrink-0" style="background-color: #ffffff !important;">${AvatarRenderer.renderSVG(p, 'neutral')}</div>
+                            <span class="text-[11px] font-bold max-w-[65px] truncate">${p.name}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+        function openQuickAddModal() {
+            document.getElementById('modal-quick-add').classList.remove('hidden');
+        }
+        function closeQuickAddModal() {
+            document.getElementById('modal-quick-add').classList.add('hidden');
+        }
+        function openLevelSelect() {
+            const player = StorageManager.getActivePlayer();
+            selectedTier = Math.ceil((player.currentLevel || 1) / 50);
+            showScreen('screen-levels');
+            renderLevelsScreen();
+        }
+        function selectTier(tierNum) {
+            selectedTier = tierNum;
+            renderLevelsScreen();
+        }
+        function renderLevelsScreen() {
+            const tierNames = ["Beginner", "Easy", "Normal", "Advanced", "Hard", "Expert"];
+            const tabsEl = document.getElementById('tier-tabs');
+            tabsEl.innerHTML = tierNames.map((name, idx) => {
+                const t = idx + 1;
+                const active = t === selectedTier;
+                return `
+                    <button onclick="UI.selectTier(${t})" class="py-1.5 px-2 rounded-xl text-xs font-extrabold border transition ${
+                        active
+                        ? 'bg-amber-400 text-slate-950 border-white shadow-md'
+                        : 'bg-white/15 text-white border-white/15 hover:bg-white/25'
+                    }">
+                        ${name} (${(t - 1) * 50 + 1}–${t * 50})
+                    </button>
+                `;
+            }).join('');
+            const startLvl = (selectedTier - 1) * 50 + 1;
+            const endLvl = selectedTier * 50;
+            const cfg = WordBank.getTierConfig(startLvl);
+            const player = StorageManager.getActivePlayer();
+            let tierStars = 0;
+            let gridHTML = '';
+            for (let lvl = startLvl; lvl <= endLvl; lvl++) {
+                const stars = player.completedLevels[lvl] || 0;
+                tierStars += stars;
+                const isCurrent = lvl === (player.currentLevel || 1);
+                const starStr = stars === 3 ? '⭐⭐⭐' : stars === 2 ? '⭐⭐' : stars === 1 ? '⭐' : '☆☆☆';
+                gridHTML += `
+                    <button onclick="GameEngine.startLevel(${lvl})" class="btn-game rounded-2xl py-2 px-1 flex flex-col items-center justify-center border ${
+                        isCurrent
+                        ? 'bg-gradient-to-b from-emerald-400 to-teal-600 text-slate-950 border-white ring-2 ring-amber-300'
+                        : stars > 0
+                        ? 'bg-indigo-600/85 text-white border-indigo-300/45'
+                        : 'bg-white/15 text-white border-white/20 hover:bg-white/25'
+                    }">
+                        <span class="font-display font-bold text-base leading-tight">${lvl}</span>
+                        <span class="text-[9px] tracking-tighter mt-0.5 ${stars > 0 ? 'text-amber-300' : 'opacity-45'}">${starStr}</span>
+                    </button>
+                `;
+            }
+            document.getElementById('tier-desc').textContent = `Level ${startLvl}–${endLvl}: ${cfg.name} (${cfg.minGrid}×${cfg.minGrid} – ${cfg.maxGrid}×${cfg.maxGrid})`;
+            document.getElementById('tier-stars-count').textContent = `⭐ ${tierStars}/150`;
+            document.getElementById('levels-grid').innerHTML = gridHTML;
+        }
+        function openAvatarStudio() {
+            studioPreviewMood = 'neutral';
+            showScreen('screen-avatar');
+            renderAvatarStudio();
+        }
+        function selectStudioCat(catKey) {
+            selectedStudioCat = catKey;
+            renderAvatarStudio();
+        }
+        function previewStudioMood(mood) {
+            studioPreviewMood = mood;
+            const player = StorageManager.getActivePlayer();
+            document.getElementById('studio-avatar-canvas').innerHTML = AvatarRenderer.renderSVG(player, studioPreviewMood);
+        }
+        function renderAvatarStudio() {
+            const player = StorageManager.getActivePlayer();
+            document.getElementById('studio-coins').textContent = player.coins;
+            document.getElementById('studio-name-input').value = player.name;
+            document.getElementById('studio-avatar-canvas').innerHTML = AvatarRenderer.renderSVG(player, studioPreviewMood);
+            const boyBtn = document.getElementById('gender-boy-btn');
+            const girlBtn = document.getElementById('gender-girl-btn');
+            boyBtn.className = `py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                player.gender === 'boy' ? 'bg-sky-400 text-slate-950 border-white' : 'bg-white/10 text-white border-white/20'
+            }`;
+            girlBtn.className = `py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                player.gender === 'girl' ? 'bg-pink-400 text-slate-950 border-white' : 'bg-white/10 text-white border-white/20'
+            }`;
+            const tabsContainer = document.getElementById('studio-category-tabs');
+            tabsContainer.innerHTML = STUDIO_CATEGORIES.map(cat => {
+                const active = cat.key === selectedStudioCat;
+                return `
+                    <button onclick="UI.selectStudioCat('${cat.key}')" class="px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition shrink-0 ${
+                        active
+                        ? 'bg-amber-400 text-slate-950 border-white shadow-md'
+                        : 'bg-white/15 text-white border-white/15 hover:bg-white/25'
+                    }">
+                        ${cat.label}
+                    </button>
+                `;
+            }).join('');
+            const items = AvatarRenderer.getItems(selectedStudioCat);
+            const grid = document.getElementById('studio-items-grid');
+            grid.innerHTML = items.map(item => {
+                const unlocked = player.unlockedItems.includes(item.id) || item.cost === 0;
+                const equipped = player.equipped[selectedStudioCat] === item.id;
+                const previewPlayer = {
+                    ...player,
+                    equipped: { ...player.equipped, [selectedStudioCat]: item.id }
+                };
+                return `
+                    <button onclick="ProfileManager.buyOrEquipItem('${selectedStudioCat}', '${item.id}', ${item.cost})" class="btn-game rounded-2xl p-2 flex flex-col items-center justify-between border text-center transition ${
+                        equipped
+                        ? 'bg-emerald-500/40 border-emerald-300 ring-2 ring-emerald-300'
+                        : unlocked
+                        ? 'bg-white/20 border-white/30 hover:bg-white/30'
+                        : 'bg-slate-900/70 border-white/20 hover:bg-slate-900/85'
+                    }">
+                        <div class="avatar-safe-box w-16 h-18 mx-auto mb-1 rounded-xl p-0.5" style="background-color: #ffffff !important;">${AvatarRenderer.renderSVG(previewPlayer, 'neutral')}</div>
+                        <div class="font-bold text-[11px] text-white leading-tight line-clamp-1 w-full">${item.name}</div>
+                        <div class="mt-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full w-full ${
+                            equipped
+                            ? 'bg-emerald-400 text-slate-950'
+                            : unlocked
+                            ? 'bg-white/25 text-white'
+                            : 'bg-amber-400 text-slate-950'
+                        }">
+                            ${equipped ? '✓ DIPAKAI' : unlocked ? 'PAKAI' : `🪙 ${item.cost}`}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+        function openSettings() {
+            showScreen('screen-settings');
+            renderSettings();
+        }
+        function renderSettings() {
+            const st = StorageManager.getState();
+            const active = StorageManager.getActivePlayer();
+            const listEl = document.getElementById('players-list');
+            listEl.innerHTML = st.players.map(p => {
+                const isCurrent = p.id === active.id;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2 rounded-xl border ${
+                        isCurrent ? 'bg-indigo-500/35 border-amber-300' : 'bg-white/10 border-white/15'
+                    }">
+                        <div onclick="ProfileManager.switchPlayer('${p.id}')" class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+                            <div class="avatar-safe-box w-10 h-11 rounded-lg p-0.5 shrink-0" style="background-color: #ffffff !important;">${AvatarRenderer.renderSVG(p, 'neutral')}</div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-xs text-white truncate">${p.name} ${isCurrent ? '(Aktif)' : ''}</div>
+                                <div class="text-[11px] text-amber-300">Level ${p.currentLevel} • 🪙 ${p.coins}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            ${!isCurrent ? `<button onclick="ProfileManager.switchPlayer('${p.id}')" class="bg-sky-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-1.5 rounded-lg">Pilih</button>` : ''}
+                            ${st.players.length > 1 ? `<button onclick="ProfileManager.deletePlayer('${p.id}')" class="bg-rose-500/35 text-rose-200 font-bold text-[10px] px-2.5 py-1.5 rounded-lg">Padam</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            const soundBtn = document.getElementById('settings-sound-toggle');
+            if (st.soundEnabled) {
+                soundBtn.textContent = 'AKTIF (ON)';
+                soundBtn.className = 'btn-game px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs';
+            } else {
+                soundBtn.textContent = 'SENYAP (OFF)';
+                soundBtn.className = 'btn-game px-4 py-2 rounded-xl bg-rose-500 text-white font-extrabold text-xs';
+            }
+        }
+        function openProgress() {
+            showScreen('screen-progress');
+            renderProgress();
+        }
+        function renderProgress() {
+            const player = StorageManager.getActivePlayer();
+            const entries = Object.entries(player.completedLevels || {});
+            const completedCount = entries.filter(([, s]) => s > 0).length;
+            const totalStars = entries.reduce((acc, [, s]) => acc + s, 0);
+            document.getElementById('prog-completed').textContent = `${completedCount}/300`;
+            document.getElementById('prog-stars').textContent = `${totalStars}/900`;
+            document.getElementById('prog-xp').textContent = player.xp;
+            const tierNames = ["Beginner", "Easy", "Normal", "Advanced", "Hard", "Expert"];
+            const breakdownEl = document.getElementById('prog-tiers-breakdown');
+            breakdownEl.innerHTML = tierNames.map((name, idx) => {
+                const start = idx * 50 + 1;
+                const end = (idx + 1) * 50;
+                let done = 0;
+                let stars = 0;
+                for (let l = start; l <= end; l++) {
+                    const s = player.completedLevels[l] || 0;
+                    if (s > 0) done++;
+                    stars += s;
+                }
+                const pct = Math.round((done / 50) * 100);
+                return `
+                    <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-white">${name} (Level ${start}–${end})</span>
+                            <span class="text-amber-300">${done}/50 • ⭐ ${stars}/150</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-black/35 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function renderPremium() {
+            const isPrem = StorageManager.getState().isPremium;
+            const badge = document.getElementById('prem-status-badge');
+            const btn = document.getElementById('prem-action-btn');
+            if (isPrem) {
+                badge.textContent = 'PREMIUM AKTIF';
+                btn.textContent = 'NYAHAKTIFKAN MOD DEMO (KEMBALI PERCUMA)';
+            } else {
+                badge.textContent = 'PERCUMA';
+                btn.textContent = 'AKTIFKAN PREMIUM DEMO (BUANG IKLAN)';
+            }
+        }
+        function returnFromPremium() {
+            if (!GameEngine.checkReturnFromPremium()) showScreen('screen-home');
+        }
+        function refreshAll() {
+            updateNoAdsVisibility();
+            renderHome();
+            if (!document.getElementById('screen-levels').classList.contains('hidden')) renderLevelsScreen();
+            if (!document.getElementById('screen-avatar').classList.contains('hidden')) renderAvatarStudio();
+            if (!document.getElementById('screen-settings').classList.contains('hidden')) renderSettings();
+            if (!document.getElementById('screen-progress').classList.contains('hidden')) renderProgress();
+            if (!document.getElementById('screen-premium').classList.contains('hidden')) renderPremium();
+            const soundBtn = document.getElementById('game-sound-btn');
+            if (soundBtn) soundBtn.textContent = StorageManager.getState().soundEnabled ? '🔊' : '🔇';
+        }
+        return {
+            showScreen,
+            toast,
+            updateNoAdsVisibility,
+            openQuickAddModal,
+            closeQuickAddModal,
+            openLevelSelect,
+            selectTier,
+            openAvatarStudio,
+            selectStudioCat,
+            previewStudioMood,
+            openSettings,
+            openProgress,
+            returnFromPremium,
+            refreshAll
+        };
+    })();
+    document.addEventListener('DOMContentLoaded', () => {
+        ThemeManager.applyHomeTheme();
+        GameEngine.setupGridPointerEvents();
+        UI.refreshAll();
+    });
+    </script>
 </body>
 </html>
